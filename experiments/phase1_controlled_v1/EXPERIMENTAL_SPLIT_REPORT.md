@@ -1,0 +1,7 @@
+# Experimental split report
+
+A versioned dataset exists for synthetic verification at `runs/smoke-v2/fixtures.csv`. It has 140 paired English/Kanglish rows, 70 connected groups, two development sources of 60 rows each, and a third source of 20 rows for transfer evaluation. It contains artificial class signals deliberately inserted to exercise the code path.
+
+The run used five stratified grouped outer folds for source A alone, sources A+B together and A+B training on the same held-out A anchors, plus three grouped inner folds and A→B, B→A and A→C transfer checks. Each partition is saved in `runs/smoke-v2/partitions.csv` with inner and outer roles. Automated checks found zero group overlap at tested boundaries and confirmed inner IDs are members of their outer training partition. The test suite checks cross-source near-duplicate links and automatic removal from the training side. The reference fixture yielded zero removals because its groups are source-disjoint.
+
+Real-data assignments await the full paired export, an upstream metadata crosswalk and rights clearance. Group the full eligible data before splitting, including edges between sources. A matched augmentation study must anchor the exact same GESIS evaluation rows in both training regimes, with shared components purged from Amazon training. The runner exercises this design on synthetic data and no real partition assignments have been produced.

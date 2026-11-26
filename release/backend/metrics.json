@@ -1,0 +1,13 @@
+{
+  "population": "GESIS-980 grouped development OOF",
+  "model_family": "Phase 2 character LR",
+  "n": 980,
+  "accuracy": 0.6979591836734694,
+  "macro_f1": 0.6979579256889866,
+  "roc_auc": 0.7762723865056227,
+  "pr_auc_ap": 0.7651538308744517,
+  "brier": 0.19333807772224537,
+  "ece_10": 0.038107531371241794,
+  "coverage": 0.17959183673469387,
+  "selective_accuracy": 0.9147727272727273
+}

@@ -1,0 +1,7 @@
+# Frontend integration
+
+Build a separate local research screen or connect a new client to the five specified routes. Keep the historical desktop pilot independent. Use the title “Kanglish review veracity screening” and a single original-review input. Retain whitespace and punctuation on submit. The screen starts empty, indicates loading, supports cancel/retry, and clears prior output when the input changes. Keep drafts in memory only.
+
+Show “Insufficient evidence” as the primary status. Display the abstention reason in plain language. For eligible inputs display a secondary section “Research diagnostic scores” with two clearly labeled scores, a calibration note, model version, and “Independent validation pending”. A null score displays as unavailable. Never render null as 0%. For batch mode retain ordering and render each item's reason. Display /research-metrics in a separate development evaluation section with its source population and denominator.
+
+Replace any inherited client terms “AI-generated”, “human-written”, “AI probability” or “human-like” when referring to prediction labels with the schema's fake-like/genuine-like diagnostic terminology. References to AI-assisted translation remain accurate provenance. Verify screen-reader labels, keyboard submission, narrow viewport, error recovery and stale response suppression. No reviewer accusation, definitive fake/genuine verdict, upload history or excerpt telemetry.

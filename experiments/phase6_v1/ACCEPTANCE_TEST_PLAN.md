@@ -1,0 +1,5 @@
+# Acceptance tests
+
+Run python -B -m unittest discover -p test_candidate.py -v. The executable tests use a real FastAPI lifespan and the frozen artifact. They check complementary probabilities and persistent operational abstention, script/language/domain/length guards, unfamiliar character coverage, ordered batch parity, privacy-preserving invalid-request errors, payload limits, aggregate endpoints, absence of private file routes, rejection before deserialization after a hash mismatch, and exact original-string forwarding.
+
+Run python -B reproduce.py private/training.csv in the private research workspace for full-data probability reproduction. Use ARTIFACT_INTEGRITY_REGISTER.json for release-file SHA-256 checks. Record timing separately from accuracy. Before attaching a frontend, test short/blank and English-only inputs, a mixed-script review, a permitted review and an invalid batch through the actual UI. Assert there is no stale result after editing and no review text in browser persistence or telemetry. Browser acceptance is pending implementation.

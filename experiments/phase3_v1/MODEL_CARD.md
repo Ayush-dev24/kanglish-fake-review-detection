@@ -1,0 +1,9 @@
+# Contextual veracity experiments
+
+The evaluation population is the 980 authorized GESIS smartphone reviews converted into Romanized Kannada-English. The target is inherited review veracity. English and Kanglish share an ID, a recorded group, and outer and inner assignments. Product and writer metadata gaps limit independence. The benchmark measures screening of converted development text. Independent human evaluation on natural Kanglish is pending.
+
+The frozen encoder uses attention-mask mean pooling followed by per-row L2 normalization. The dual representation concatenates equally weighted original and canonical vectors. The hybrid uses the original embedding and sparse character 3–5-gram TF-IDF. The augmentation condition duplicates changed training rows inside each fit, gives the original and variant half weight each, and leaves inner validation, calibration and outer evaluation labels at one record per review. Normalization and perturbation reuse Phase 2 functions.
+
+Every model uses the exact saved inner indices to select LR C from 0.25 and 1 by mean macro F1. Within each outer split, three inner-training logistic classifiers each have a sigmoid fitted on their disjoint inner validation margins. Their mean probability screens the outer observations. The contextual calibrator uses L2 regularization with C=1. Phase 2 used sklearn's sigmoid calibrator. Threshold 0.80 is fixed before outer scoring. The final delivered prediction files are out-of-fold estimates. No deployment classifier was selected or fitted to the full corpus.
+
+The cached English all-MiniLM-L6-v2 is an auxiliary model. Its results cannot establish MuRIL or XLM-R performance. Local checkpoint manifests identify the weights and partition bytes used. The multilingual runs require separate checkpoint directories. See RESOURCE_USAGE.md.

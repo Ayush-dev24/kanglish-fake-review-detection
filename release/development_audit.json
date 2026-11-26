@@ -1,0 +1,29 @@
+{
+  "accuracy": 0.6979591836734694,
+  "macro_f1": 0.6979579256889866,
+  "roc_auc": 0.7762723865056227,
+  "brier": 0.19333807772224537,
+  "pr_auc_ap": 0.7651538308744517,
+  "coverage": 0.17959183673469387,
+  "selective_accuracy": 0.9147727272727273,
+  "ece_10": 0.038107531371241794,
+  "balanced_accuracy": 0.6979591836734693,
+  "matrix": [
+    [
+      343,
+      147
+    ],
+    [
+      149,
+      341
+    ]
+  ],
+  "n": 980,
+  "groups": 900,
+  "folds": 5,
+  "accepted": 176,
+  "correct_accepted": 161,
+  "changed": 680,
+  "flips": 9,
+  "source_prediction_sha256": "bc9e5c48db33ff1c77e7e9a2fa946268cff05a2d45604eeb15956e2b67ea5d7a"
+}

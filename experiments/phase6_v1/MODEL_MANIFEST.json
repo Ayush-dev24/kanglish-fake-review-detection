@@ -1,0 +1,42 @@
+{
+  "version": "gesis980-charlr-1.0.0",
+  "artifact_sha256": "fd27b7bdd88053b0b5ac9edca30059d7d9b277d5f1e27fee9227110bc47286ac",
+  "training_csv_sha256": "507707669e7a546674328484ee168d7828bed79c01c4c4bc4ce334078c9b77c2",
+  "partition_sha256": "6642d80e2d130a7eac76fb4af015f7d44e0448418aae66e02d35147ee0bac25a",
+  "source_manifest_sha256": "d13013fbbb15f83005068f52e9db35bd33f4e81d3a4da8d78d3d6dd200b9c305",
+  "development_rows": 980,
+  "groups": 900,
+  "target": "GESIS source review veracity",
+  "original_feature": "lowercase char TF-IDF 3-5 grams, max_features=10000, sublinear_tf=True, l2",
+  "classifier": "liblinear logistic regression C=0.25, max_iter=500, random_state=42",
+  "labels": [
+    "genuine",
+    "fake"
+  ],
+  "calibration": "three sigmoid-calibrated fold estimators; averaged probabilities; group stratified shuffled, seed 42",
+  "threshold": 0.8,
+  "operational_decisions_enabled": false,
+  "python": "3.14.4",
+  "dependencies": {
+    "scikit-learn": "1.8.0",
+    "numpy": "2.4.4",
+    "scipy": "1.17.1",
+    "joblib": "1.5.3",
+    "threadpoolctl": "3.6.0",
+    "fastapi": "0.141.1",
+    "starlette": "1.6.0",
+    "pydantic": "2.13.5",
+    "uvicorn": "0.52.4",
+    "httpx": "0.28.1"
+  },
+  "screening_policy": {
+    "version": "1",
+    "min_trimmed_chars": 40,
+    "min_latin_words": 8,
+    "max_chars": 8000,
+    "require_kannada_marker": true,
+    "require_product_term": true,
+    "min_known_trigram_fraction": 0.6,
+    "implementation_sha256": "6946ccb8fc85f2cbef482a3d0a0922915939e5bca7f872ca62e10fee9aa3d91d"
+  }
+}

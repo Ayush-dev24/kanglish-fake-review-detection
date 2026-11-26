@@ -1,0 +1,7 @@
+# Why the old canonicalizer had zero coverage
+
+The three source spellings thumba, chenagide and chennagidhe occurred zero times as whole tokens in the authorized 980 reviews. Their target spellings could already be present. This explains why the prior stress test could exercise these rules while original-input training could not.
+
+The new dictionary was specified before outcome measurement. It maps a lowercase candidate only when another recognized Kannada token occurs within four tokens. Other spellings, case-sensitive identifiers, numbers, English terms and ambiguous words retain their surface form. Confidence is categorical; it describes rule support and has no calibrated linguistic interpretation. The original string remains available as a separate feature view.
+
+Each outer training partition supplied vocabulary counts for exploratory phonetic candidates. Across the five fold lists, discovery recorded 53 aspiration candidates, 100 doubled-consonant candidates, 100 long-vowel candidates and 60 possible segmentations, including repeated candidates across folds. None entered the fitted rules. No candidate satisfied the narrow English-base suffix and abbreviation discovery lists. Mixed-language coverage remains incomplete. Repeated-letter reduction can erase emphasis and consonant or vowel length can distinguish words. The identical swalpa/swalpa pair is a no-op. Human adjudication precedes promoting candidates.

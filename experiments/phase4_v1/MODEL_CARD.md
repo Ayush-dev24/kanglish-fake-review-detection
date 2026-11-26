@@ -1,0 +1,5 @@
+# Phase 4 experimental model card
+
+Eight procedures and a nested selector produced out-of-fold screening probabilities on 980 converted GESIS phone reviews. The target is inherited source veracity. The saved partitions have 900 recorded groups. Unknown product or writer links and conversion style limit the interpretation. The checkpoint is frozen MuRIL, mean pooled under an attention mask and L2 normalized. The numeric results compare development procedures only.
+
+Each outer split reuses the three saved inner folds. Candidate C values are 0.25 and 1. Inner macro F1 selects each configuration, with stable-order ties. Vocabulary and IDF fit only on each inner training partition. The corresponding validation margins fit a sigmoid; three calibrated probabilities are averaged for the outer fold. H applies the predefined agreement penalty to A and E. The nested selector chooses among A–G by inner performance. The final release contains experimental predictions and manifests; no production classifier or full-development deployment artifact was fitted.

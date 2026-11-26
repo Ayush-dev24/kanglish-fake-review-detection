@@ -1,0 +1,9 @@
+# Freeze report
+
+The original Phase 2 GESIS model and its manifest match the candidate digest in MODEL_MANIFEST.json. The copied Joblib contains three fitted pipelines and three sigmoid calibrators, with class order [0,1]. The three training/validation splits jointly cover the 980 development rows in 900 groups. Each component trains its feature extractor and LR on two folds and calibrates on the third. Inference averages their calibrated probabilities.
+
+The exact training export differs on 193 Kanglish strings from the older similarly sized local GESIS CSV. The approved merged source served only to extract the authorized GESIS rows into a dedicated private snapshot. This is an independent GESIS-980 research application. Its running service requires neither the original merged export nor any training data.
+
+The private snapshot is UTF-8 CSV with LF line endings and ordered id,review,label,group columns. Digests for it and the original partitions are in the manifest. reproduce.py refits the fixed configuration in memory. Fresh fits reproduced the frozen model's 980 probability pairs to maximum absolute difference 3.33e−16. This checks reconstruction. It supplies no performance estimate. metrics.json contains previously held-out Phase 2 predictions' aggregate performance. Its thresholds and scores predate the additional application input guards.
+
+For local reproduction use Python 3.14.4, requirements.txt and the private snapshot, then run python -B reproduce.py private/training.csv. freeze.py records the one-time source extraction and packaging recipe. If regenerating from the historical repository, place its source scripts under a fresh versioned directory directly inside experiments and run freeze.py there. The distributed ZIP excludes private/training.csv. Keep candidate.joblib and its pinned digest unchanged for this version.

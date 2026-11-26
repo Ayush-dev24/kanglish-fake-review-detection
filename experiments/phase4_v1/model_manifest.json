@@ -1,0 +1,43 @@
+{
+  "config": {
+    "A": [
+      "char"
+    ],
+    "B": [
+      "normchar"
+    ],
+    "C": [
+      "char",
+      "normchar"
+    ],
+    "D": [
+      "char",
+      "emb"
+    ],
+    "E": [
+      "normchar",
+      "normemb"
+    ],
+    "F": [
+      "emb",
+      "normemb"
+    ],
+    "G": [
+      "char",
+      "normchar",
+      "normemb"
+    ]
+  },
+  "H": "fixed agreement pooling of A and E",
+  "grid": [
+    0.25,
+    1.0
+  ],
+  "seed": 42,
+  "partitions_sha256": "6642d80e2d130a7eac76fb4af015f7d44e0448418aae66e02d35147ee0bac25a",
+  "prediction_sha256": "d993540ae88a3a376b946e577baf602ae1aca27aa3b15e1998b74f01bc8a9c30",
+  "normalizer_sha256": "177ea1a77517601dd086ca82b2534b0f6aa5d839e8304fcff3c5aa9d666a88ce",
+  "training_seconds": 41.33111450000433,
+  "peak_mib": 387.74,
+  "training_scope": "out-of-fold only; no deployment fit"
+}

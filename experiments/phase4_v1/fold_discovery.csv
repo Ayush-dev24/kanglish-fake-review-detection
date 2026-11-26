@@ -1,0 +1,314 @@
+outer,family,form,candidate,form_count,candidate_count
+0,possible segmentation,smartphone,smart phone,159,
+0,possible segmentation,smartphones,smart phones,31,
+0,possible segmentation,oneplus,one plus,16,
+0,possible segmentation,madidmele,madid mele,7,
+0,possible segmentation,togondiddu,togond iddu,5,
+0,possible segmentation,madidella,madid ella,4,
+0,possible segmentation,touchscreen,touch screen,4,
+0,possible segmentation,lightweight,light weight,3,
+0,possible segmentation,impressive,impress ive,3,
+0,possible segmentation,togondmele,togond mele,2,
+0,possible segmentation,midrange,mid range,2,
+0,possible segmentation,flashlight,flash light,2,
+0,vowel length,aadre,adre,205,41
+0,vowel length,aagi,agi,20,120
+0,vowel length,aagutte,agutte,11,225
+0,vowel length,aaytu,aytu,11,103
+0,vowel length,aadru,adru,36,8
+0,vowel length,haage,hage,8,7
+0,vowel length,sumaaru,sumaru,27,6
+0,vowel length,aadmele,admele,32,5
+0,vowel length,aagide,agide,5,52
+0,vowel length,maadoke,madoke,5,163
+0,vowel length,aagalla,agalla,4,78
+0,vowel length,aagta,agta,4,31
+0,vowel length,maadalla,madalla,4,48
+0,vowel length,yaav,yav,4,20
+0,vowel length,bejaar,bejar,3,4
+0,vowel length,maadta,madta,3,21
+0,vowel length,sariyaagi,sariyagi,3,29
+0,vowel length,yaakandre,yakandre,3,7
+0,vowel length,yaavude,yavude,3,3
+0,vowel length,aagaaga,agaga,2,3
+0,consonant length,madidde,madide,12,17
+0,consonant length,togolli,togoli,13,9
+0,consonant length,agidde,agide,6,52
+0,consonant length,iddu,idu,6,90
+0,consonant length,agiddini,agidini,3,15
+0,consonant length,annodu,anodu,12,3
+0,consonant length,idde,ide,3,537
+0,consonant length,add,ad,4,2
+0,consonant length,adde,ade,2,41
+0,consonant length,biddru,bidru,2,5
+0,consonant length,bittre,bitre,2,19
+0,consonant length,madiddini,madidini,2,7
+0,consonant length,matte,mate,458,2
+0,consonant length,off,of,12,2
+0,consonant length,togolloke,togoloke,2,15
+0,consonant length,ankondidde,ankondide,10,1
+0,consonant length,biddide,bidide,1,1
+0,consonant length,heliddange,helidange,1,1
+0,consonant length,idakkinta,idakinta,23,1
+0,consonant length,iddru,idru,1,27
+0,aspiration,hotthu,hottu,8,30
+0,aspiration,antha,anta,7,135
+0,aspiration,gintha,ginta,2,47
+0,aspiration,sikthu,siktu,2,4
+0,aspiration,atyantha,atyanta,1,1
+0,aspiration,bartha,barta,1,2
+0,aspiration,helthini,heltini,2,1
+0,aspiration,suttha,sutta,2,1
+1,possible segmentation,smartphone,smart phone,161,
+1,possible segmentation,smartphones,smart phones,35,
+1,possible segmentation,oneplus,one plus,16,
+1,possible segmentation,madidmele,madid mele,10,
+1,possible segmentation,togondiddu,togond iddu,5,
+1,possible segmentation,impressive,impress ive,4,
+1,possible segmentation,touchscreen,touch screen,4,
+1,possible segmentation,madidella,madid ella,3,
+1,possible segmentation,togondmele,togond mele,2,
+1,possible segmentation,lightweight,light weight,2,
+1,possible segmentation,togondidre,togond idre,2,
+1,possible segmentation,midrange,mid range,2,
+1,vowel length,aadre,adre,209,36
+1,vowel length,aagi,agi,24,112
+1,vowel length,aagutte,agutte,15,230
+1,vowel length,aadru,adru,35,9
+1,vowel length,aaytu,aytu,9,86
+1,vowel length,sumaaru,sumaru,31,9
+1,vowel length,maadoke,madoke,7,160
+1,vowel length,aagta,agta,6,37
+1,vowel length,yaav,yav,6,19
+1,vowel length,haage,hage,7,5
+1,vowel length,maadalla,madalla,5,57
+1,vowel length,yaakandre,yakandre,8,5
+1,vowel length,aadmele,admele,31,4
+1,vowel length,aagalla,agalla,4,72
+1,vowel length,aagide,agide,4,50
+1,vowel length,maadutte,madutte,4,47
+1,vowel length,yaake,yake,3,9
+1,vowel length,yaavude,yavude,4,3
+1,vowel length,aada,ada,2,2
+1,vowel length,aagaaga,agaga,2,5
+1,consonant length,madidde,madide,15,19
+1,consonant length,togolli,togoli,12,11
+1,consonant length,agidde,agide,6,50
+1,consonant length,iddu,idu,5,95
+1,consonant length,add,ad,4,4
+1,consonant length,idde,ide,4,519
+1,consonant length,adde,ade,2,45
+1,consonant length,agiddini,agidini,2,11
+1,consonant length,annodu,anodu,10,2
+1,consonant length,madiddini,madidini,2,9
+1,consonant length,off,of,15,2
+1,consonant length,togolloke,togoloke,2,18
+1,consonant length,biddru,bidru,1,4
+1,consonant length,bittre,bitre,1,18
+1,consonant length,heliddange,helidange,1,2
+1,consonant length,hidkolloke,hidkoloke,1,1
+1,consonant length,idakkinta,idakinta,23,1
+1,consonant length,iddru,idru,1,25
+1,consonant length,itkolloke,itkoloke,4,1
+1,consonant length,kodtiddini,kodtidini,1,4
+1,aspiration,antha,anta,6,136
+1,aspiration,hotthu,hottu,5,30
+1,aspiration,anthu,antu,9,4
+1,aspiration,sikthu,siktu,4,5
+1,aspiration,gintha,ginta,3,56
+1,aspiration,antashthe,antashte,1,1
+1,aspiration,atyantha,atyanta,1,1
+1,aspiration,bartha,barta,1,2
+1,aspiration,helthini,heltini,1,1
+1,aspiration,kelthini,keltini,2,1
+1,aspiration,madtiddhe,madtidde,1,8
+1,aspiration,poorthi,poorti,8,1
+1,aspiration,suttha,sutta,2,1
+2,possible segmentation,smartphone,smart phone,154,
+2,possible segmentation,smartphones,smart phones,38,
+2,possible segmentation,oneplus,one plus,18,
+2,possible segmentation,madidmele,madid mele,8,
+2,possible segmentation,lightweight,light weight,3,
+2,possible segmentation,impressive,impress ive,2,
+2,possible segmentation,madidashtu,madid ashtu,2,
+2,possible segmentation,togolokagalla,togolok agalla,1,
+2,possible segmentation,ondagilla,ond agilla,1,
+2,possible segmentation,touchscreen,touch screen,1,
+2,possible segmentation,agtairo,agta iro,1,
+2,possible segmentation,ondesala,onde sala,1,
+2,vowel length,aadre,adre,212,36
+2,vowel length,aagi,agi,24,115
+2,vowel length,aagutte,agutte,14,227
+2,vowel length,aaytu,aytu,11,94
+2,vowel length,aadru,adru,31,8
+2,vowel length,haage,hage,8,7
+2,vowel length,maadoke,madoke,7,150
+2,vowel length,sumaaru,sumaru,32,7
+2,vowel length,yaakandre,yakandre,7,8
+2,vowel length,aagalla,agalla,6,67
+2,vowel length,yaav,yav,6,24
+2,vowel length,aagide,agide,5,49
+2,vowel length,maadalla,madalla,5,49
+2,vowel length,maadutte,madutte,5,47
+2,vowel length,aagta,agta,4,33
+2,vowel length,aadmele,admele,28,3
+2,vowel length,aaglilla,aglilla,3,30
+2,vowel length,yaake,yake,3,9
+2,vowel length,yaavude,yavude,5,3
+2,vowel length,aagaaga,agaga,2,5
+2,consonant length,madidde,madide,16,19
+2,consonant length,togolli,togoli,10,9
+2,consonant length,iddu,idu,7,101
+2,consonant length,agidde,agide,6,49
+2,consonant length,idde,ide,6,533
+2,consonant length,annodu,anodu,12,3
+2,consonant length,biddru,bidru,3,4
+2,consonant length,bittre,bitre,3,20
+2,consonant length,add,ad,4,2
+2,consonant length,adde,ade,2,35
+2,consonant length,agiddini,agidini,2,14
+2,consonant length,madiddini,madidini,2,6
+2,consonant length,matte,mate,472,2
+2,consonant length,ankondidde,ankondide,9,1
+2,consonant length,hidkolloke,hidkoloke,1,1
+2,consonant length,idakkinta,idakinta,16,1
+2,consonant length,itkolloke,itkoloke,3,1
+2,consonant length,kodtiddini,kodtidini,1,3
+2,consonant length,kottidare,kotidare,1,1
+2,consonant length,madiddange,madidange,1,4
+2,aspiration,antha,anta,7,127
+2,aspiration,hotthu,hottu,6,27
+2,aspiration,anthu,antu,9,4
+2,aspiration,gintha,ginta,2,55
+2,aspiration,sikthu,siktu,3,2
+2,aspiration,antashthe,antashte,1,1
+2,aspiration,kelthini,keltini,2,1
+2,aspiration,madtiddhe,madtidde,1,7
+2,aspiration,poorthi,poorti,6,1
+3,possible segmentation,smartphone,smart phone,155,
+3,possible segmentation,smartphones,smart phones,40,
+3,possible segmentation,oneplus,one plus,20,
+3,possible segmentation,togondiddu,togond iddu,6,
+3,possible segmentation,impressive,impress ive,3,
+3,possible segmentation,touchscreen,touch screen,3,
+3,possible segmentation,lightweight,light weight,2,
+3,possible segmentation,togondidru,togond idru,2,
+3,possible segmentation,midrange,mid range,2,
+3,possible segmentation,flashlight,flash light,2,
+3,possible segmentation,togondidde,togond idde,2,
+3,possible segmentation,highlight,high light,1,
+3,vowel length,aadre,adre,222,34
+3,vowel length,aagi,agi,24,111
+3,vowel length,aagutte,agutte,17,227
+3,vowel length,aadru,adru,30,10
+3,vowel length,aaytu,aytu,10,102
+3,vowel length,maadoke,madoke,7,159
+3,vowel length,yaakandre,yakandre,7,8
+3,vowel length,yaav,yav,7,22
+3,vowel length,sumaaru,sumaru,30,6
+3,vowel length,aadmele,admele,31,5
+3,vowel length,aagalla,agalla,5,76
+3,vowel length,maadutte,madutte,5,46
+3,vowel length,aagta,agta,4,28
+3,vowel length,maadalla,madalla,4,58
+3,vowel length,aagide,agide,3,49
+3,vowel length,aaglilla,aglilla,3,28
+3,vowel length,haage,hage,3,8
+3,vowel length,maadta,madta,3,26
+3,vowel length,sariyaagi,sariyagi,3,26
+3,vowel length,yaavude,yavude,4,3
+3,consonant length,madidde,madide,14,20
+3,consonant length,togolli,togoli,15,8
+3,consonant length,idde,ide,6,520
+3,consonant length,iddu,idu,6,94
+3,consonant length,agidde,agide,5,49
+3,consonant length,add,ad,4,4
+3,consonant length,biddru,bidru,3,5
+3,consonant length,bittre,bitre,3,17
+3,consonant length,agiddini,agidini,2,12
+3,consonant length,matte,mate,461,2
+3,consonant length,togolloke,togoloke,2,17
+3,consonant length,adde,ade,1,36
+3,consonant length,ankondidde,ankondide,9,1
+3,consonant length,annodu,anodu,11,1
+3,consonant length,biddide,bidide,1,1
+3,consonant length,heliddange,helidange,1,2
+3,consonant length,hidkolloke,hidkoloke,1,1
+3,consonant length,iddru,idru,1,25
+3,consonant length,itkolloke,itkoloke,3,1
+3,consonant length,kodtiddini,kodtidini,1,5
+3,aspiration,hotthu,hottu,7,35
+3,aspiration,antha,anta,4,118
+3,aspiration,anthu,antu,11,4
+3,aspiration,sikthu,siktu,4,4
+3,aspiration,gintha,ginta,3,52
+3,aspiration,antashthe,antashte,1,1
+3,aspiration,helthini,heltini,1,1
+3,aspiration,kelthini,keltini,1,1
+3,aspiration,madtiddhe,madtidde,1,5
+3,aspiration,poorthi,poorti,6,1
+4,possible segmentation,smartphone,smart phone,159,
+4,possible segmentation,smartphones,smart phones,36,
+4,possible segmentation,oneplus,one plus,18,
+4,possible segmentation,impressive,impress ive,4,
+4,possible segmentation,touchscreen,touch screen,4,
+4,possible segmentation,togondiddu,togond iddu,3,
+4,possible segmentation,lightweight,light weight,2,
+4,possible segmentation,togondmele,togond mele,2,
+4,possible segmentation,togondidre,togond idre,2,
+4,possible segmentation,togondidru,togond idru,2,
+4,possible segmentation,sigovaagle,sigova agle,1,
+4,possible segmentation,highlight,high light,1,
+4,vowel length,aadre,adre,208,41
+4,vowel length,aagi,agi,20,122
+4,vowel length,aagutte,agutte,11,215
+4,vowel length,aadru,adru,40,9
+4,vowel length,sumaaru,sumaru,32,8
+4,vowel length,aaytu,aytu,7,95
+4,vowel length,yaakandre,yakandre,7,8
+4,vowel length,aagta,agta,6,35
+4,vowel length,haage,hage,6,9
+4,vowel length,maadoke,madoke,6,160
+4,vowel length,aagalla,agalla,5,79
+4,vowel length,yaav,yav,5,19
+4,vowel length,maadutte,madutte,4,43
+4,vowel length,yaavude,yavude,4,4
+4,vowel length,aadmele,admele,30,3
+4,vowel length,aagide,agide,3,44
+4,vowel length,aaglilla,aglilla,3,27
+4,vowel length,bejaar,bejar,3,4
+4,vowel length,maadta,madta,3,25
+4,vowel length,maadalla,madalla,2,56
+4,consonant length,madidde,madide,15,21
+4,consonant length,togolli,togoli,14,11
+4,consonant length,iddu,idu,8,104
+4,consonant length,agidde,agide,5,44
+4,consonant length,idde,ide,5,507
+4,consonant length,agiddini,agidini,3,12
+4,consonant length,annodu,anodu,11,3
+4,consonant length,biddru,bidru,3,6
+4,consonant length,bittre,bitre,3,18
+4,consonant length,madiddini,madidini,2,6
+4,consonant length,matte,mate,442,2
+4,consonant length,off,of,14,2
+4,consonant length,adde,ade,1,43
+4,consonant length,ankondidde,ankondide,8,1
+4,consonant length,biddide,bidide,1,1
+4,consonant length,heliddange,helidange,1,2
+4,consonant length,idakkinta,idakinta,21,1
+4,consonant length,iddru,idru,1,29
+4,consonant length,itkolloke,itkoloke,3,1
+4,consonant length,kodtiddini,kodtidini,1,5
+4,aspiration,antha,anta,8,136
+4,aspiration,hotthu,hottu,6,34
+4,aspiration,anthu,antu,8,4
+4,aspiration,sikthu,siktu,3,5
+4,aspiration,gintha,ginta,2,54
+4,aspiration,antashthe,antashte,1,1
+4,aspiration,atyantha,atyanta,1,1
+4,aspiration,bartha,barta,1,2
+4,aspiration,helthini,heltini,2,1
+4,aspiration,kelthini,keltini,2,1
+4,aspiration,madtiddhe,madtidde,1,7
+4,aspiration,poorthi,poorti,5,1
+4,aspiration,suttha,sutta,2,1

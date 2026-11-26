@@ -1,0 +1,5 @@
+# Synthetic development benchmark
+
+Sixty paired fixture reviews in 30 groups produced 60 out-of-fold predictions per cell. Five outer folds held out complete groups. All six baseline families ran. Word LR, character LR, combined LR, linear SVM and Multinomial NB each reached macro F1 1.000 on the original fixtures. The prior dummy scored 0.333. The selected procedure reached accuracy, balanced accuracy, fake precision, fake recall, ROC-AUC and average precision of 1.000. Its confusion matrix was [[30,0],[0,30]]. Its group-bootstrap macro-F1 interval was [1.000,1.000] across 300 replicates conditional on these predictions. A deliberately label-linked spelling choice explains this ceiling.
+
+BASELINE_RESULTS.csv contains the pooled metrics and intervals for each cell. run_fixture_v2/fold_metrics.csv contains all 55 candidate/fold evaluations with runtime and peak process working set. PR-AUC is reported using average precision. The experiment gives no estimate of performance on real reviews. Historical GESIS development scores remain in the frozen Phase 1 record.

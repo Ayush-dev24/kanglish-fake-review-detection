@@ -1,0 +1,28 @@
+{
+  "seed": 42,
+  "outer": 5,
+  "inner": 3,
+  "coverage_threshold": 0.8,
+  "cells": [
+    "word_lr",
+    "char_lr",
+    "combined_lr",
+    "linear_svm",
+    "multinomial_nb",
+    "normalized_lr",
+    "dual_lr",
+    "hybrid",
+    "dummy",
+    "length_only",
+    "sentiment_only"
+  ],
+  "C": [
+    0.25,
+    1
+  ],
+  "alpha": [
+    0.1,
+    1
+  ],
+  "bootstrap": 300
+}

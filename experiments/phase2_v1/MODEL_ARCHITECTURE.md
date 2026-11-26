@@ -1,0 +1,11 @@
+# Architecture
+
+One row preserves the English and Kanglish pair. Only the supplied Kanglish string enters supervised features. Both languages contribute exact and near-duplicate edges to the grouping graph. The inherited Phase 1 routine links declared groups, product and pair metadata where available and normalized exact or character 3–5-gram cosine ≥0.85 matches, transitively. Contradictory exact duplicates stop the run.
+
+Five shared outer folds estimate performance. Three grouped inner folds select settings by mean macro F1. Inner training partitions alone fit vocabularies, IDF, scaling and classifiers. An ensemble of inner-fold sigmoid calibrators uses predictions on disjoint inner validation groups. The outer evaluation fold is excluded from selection and calibration. No resampling. The prior dummy uses its training frequencies. The text-family winner is chosen inside each outer training fold, then reselected on full development data for the local artifact. Stable registration order resolves ties.
+
+A uses combined original word and character features. B applies a small fixed canonical spelling map. C uses original character 3–5-grams. D has separate original and canonical word/character branches. E fuses original word and character features with a half-weight canonical character branch. Word n-grams span 1–2 tokens. Each vocabulary is capped at 10,000 terms. Raw text is retained. Negation, model numbers and punctuation survive the spelling replacement step. Tokenizers still determine what each model sees.
+
+The optional encoder branch mean-pools masked hidden states from an offline checkpoint with 128-token truncation, batch size eight, frozen weights and a linear classifier. Candidate checkpoints are google/muril-base-cased (Apache-2.0) and FacebookAI/xlm-roberta-base (MIT). Tokenizer/encoder startup and repeated inference across folds may be expensive on CPU. The frozen encoder code path is prepared but has not executed. No fine-tuning or weights download took place. The configured environment has torch and transformers; sentencepiece was absent. Record the exact checkpoint hash and install its tokenizer dependencies before running. Keep trusted checkpoint files available for inference.
+
+[MuRIL](https://huggingface.co/google/muril-base-cased) · [XLM-R base](https://huggingface.co/FacebookAI/xlm-roberta-base)

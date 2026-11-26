@@ -1,0 +1,7 @@
+# Backend integration
+
+api.py is a tested FastAPI reference adapter. Within this snapshot the existing tester is root review_ui.py (Tkinter) calling the older pilot implementation. The historical research CLI has another serialized model. The inspected project has no web frontend or HTTP backend to patch in place.
+
+From the extracted candidate directory run python -m uvicorn api:app --host 127.0.0.1 --no-access-log. Use the pinned environment in requirements.txt. Startup verifies the expected model digest before deserialization and loads once per worker. The runtime files are api.py, screening.py, candidate.joblib and metrics.json. Serve no directory listings, training path, raw dataset, tracebacks, private IDs, holdout metadata, or model download routes. Treat the package and upstream pinned digest as trusted local inputs. SHA-256 alone does not authenticate an untrusted publisher.
+
+To integrate in an existing FastAPI service, mount the adapter behind a version prefix and ensure its load function runs during the parent lifespan; mounted subapp startup must be wired explicitly. Alternatively run the tested loopback service and proxy five API routes. Keep request bodies out of logs, analytics, browser storage and caches. Return generic service-unavailable errors during failed readiness; keep the worker out of rotation if model startup fails. Bind privately by default. Any shared hosting requires authenticated access, transport encryption, request rate limits and cache-control no-store at the gateway. No shared deployment is part of this freeze.

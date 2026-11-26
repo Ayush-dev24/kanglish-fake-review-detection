@@ -1,0 +1,7 @@
+# Frozen candidate verification
+
+The Phase 2 GESIS model, Phase 6 candidate, historical application copy and release candidate share SHA-256 fd27b7bdd88053b0b5ac9edca30059d7d9b277d5f1e27fee9227110bc47286ac. The unmodified screening policy hashes to 6946ccb8fc85f2cbef482a3d0a0922915939e5bca7f872ca62e10fee9aa3d91d. All 21 public release entries in the Phase 6 integrity register matched. The two earlier separate frozen artifacts retained digests 48d597b99b82b9d3d540479e9bdb61b1bfda8c90248c98a46b7f8c7ec49284f7 and fa0b510488b652563d643b7365cd80d7f232e769ad14a4590d8fe85a0b337516.
+
+The loader checks the fixed model hash on the same open handle before deserialization. Tests inspect all three component pipelines and class order [0 genuine, 1 fake]. Each uses internally lowercased character 3–5 grams, sublinear TF, L2 normalization, up to 10,000 features and liblinear LR with C=0.25. Original review text reaches prediction without linguistic rewriting. An independent scalar evaluation of each sigmoid and the three-component average agreed to 13 decimal places on the synthetic eligible probe. Separate loads returned identical probability pairs.
+
+The frozen manifest records the training snapshot and partition hashes. Those data were unnecessary for runtime verification. The package contains only this model. Failure of the hash check disables scoring. Hashes establish byte identity relative to a trusted reference, not independent provenance authentication.

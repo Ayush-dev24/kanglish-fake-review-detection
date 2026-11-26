@@ -1,0 +1,116 @@
+{
+  "audit_id": "development_leakage_audit_phase1b",
+  "dataset": "kanglish_fake_genuine_980.csv",
+  "dataset_sha256": "0D000386EDD376AAAAEFD755FFAACD3BCDB4E926E2F576DD7A50D5D2CA3ACD6F",
+  "combined_dataset": {
+    "file": "restore/kanglish_combined_3088.csv",
+    "sha256": "63F7804C18E1032CD6257D184983A7154391B863AA717135C606558C99AFC45D",
+    "sha256_verified_against": "audit_inputs.py MERGED_HASH",
+    "total_rows": 3088,
+    "source_distribution": {
+      "gesis": 980,
+      "amazon_deception": 2000,
+      "indian_restaurant": 108
+    },
+    "label_distribution": {
+      "0_genuine": 1543,
+      "1_fake": 1545
+    },
+    "missing_english_reviews": 0,
+    "missing_group_ids": 0,
+    "provenance_crosswalk": {
+      "file": "restore/AC_private_custodian_package/source_provenance_private.csv",
+      "amazon_rows_present": 2000,
+      "restaurant_rows_present": 108,
+      "amazon_label_mismatches": 0,
+      "restaurant_label_mismatches": 0,
+      "all_rights_status": "unverified",
+      "all_label_evidence_amazon": "repository label; annotation unknown",
+      "all_label_evidence_restaurant": "fabricated by known contributors vs online reviews; actual truth not verified"
+    }
+  },
+  "audit_date": "2026-11-26",
+  "total_rows": 980,
+  "class_distribution": {
+    "0_genuine": 490,
+    "1_fake": 490
+  },
+  "leakage_grouping": {
+    "method": "transitive_connected_components_over_matched_pair_development_group_exact_duplicate_near_duplicate",
+    "total_groups": 930,
+    "singleton_groups": 880,
+    "pair_groups": 50,
+    "largest_group_size": 2,
+    "largest_group_size_after_near_duplicates": 2,
+    "group_count_after_near_duplicates": 930
+  },
+  "duplicate_detection": {
+    "exact_normalized_kanglish_duplicate_groups": 0,
+    "conflicting_exact_duplicate_groups": 0,
+    "conflicting_exact_duplicate_record_keys": [],
+    "near_duplicate_candidates_at_0_85": 0,
+    "near_duplicate_method": "normalized_character_tfidf_3_5_grams_cosine_similarity",
+    "near_duplicate_group_threshold": 0.92,
+    "grouped_cross_label_pairs": 0,
+    "grouped_pairs": 0,
+    "near_duplicates_file": "artifacts/near_duplicates.csv",
+    "near_duplicates_sha256": "E826E6FCB9C20561C2F4DF28083C6A222D3ED2EB87E7DFD33AB636276988FAA2"
+  },
+  "reserved_holdout": {
+    "development_reserved_source_id_overlap": 0,
+    "reserved_ids_file": "kanglish_reserved_holdout_100_ids.csv",
+    "reserved_ids_sha256": "FD07F65E4AD50F2485941EE27F2C83A81FECE3F78F39B7BD2DBA07624D3A2ED7",
+    "reserved_source_body_access": "not_opened_or_hashed",
+    "reserved_source_body_sha256": "7AD9917A3A486E5586C9B4E4FEC50BDF37AF9D9DA12E6967337C55C50288CE59"
+  },
+  "legacy_pilot_overlap": {
+    "legacy_rows": 100,
+    "source_id_overlap_count": 100,
+    "legacy_is_independent_evidence": false,
+    "overlap_sha256": "CB9E4F40CBA56FD730337A611FB7B78484A3FDE36B514DE6B4E1CA82E8C3F504"
+  },
+  "corrections": {
+    "correction_events": 69,
+    "unique_corrected_rows": 66,
+    "unique_corrected_fields": 66,
+    "broken_chains": 0,
+    "latest_values_not_applied": 0,
+    "automatic_corrections_applied_by_pipeline": 0,
+    "unmatched_records": 0
+  },
+  "metadata_coverage": {
+    "phone_model_blank": 880,
+    "brand_blank": 880,
+    "review_rating_blank": 880,
+    "source_ownership_blank": 880,
+    "matched_pair_id_blank": 880,
+    "source_ownership_nonblank_rows": 100,
+    "source_ownership_label_pure": true
+  },
+  "source_id_label_proxy": {
+    "is_perfect_threshold_proxy": true,
+    "direction": "lower_is_genuine",
+    "numeric": true
+  },
+  "structural_training_gate_passed": true,
+  "research_claim_gate_passed": false,
+  "research_claim_blockers": [
+    "independent Kannada-speaker validation is pending",
+    "rights verification is pending",
+    "dataset is AI-converted smartphone text rather than a natural Kanglish benchmark",
+    "author/session provenance is unavailable"
+  ],
+  "folds": {
+    "outer_folds": 5,
+    "outer_fold_method": "stratified_group_kfold_seed_42",
+    "inner_folds": 3,
+    "inner_fold_method": "group_disjoint_within_outer_training",
+    "identical_outer_folds_across_cells": true,
+    "outer_folds_file": "artifacts/outer_folds.csv",
+    "outer_folds_sha256": "A0DA0AD9B95B46C9AA38B4EF2EBF1A8FDDDE2D0482EDE1417E4734AF0126C9BCB",
+    "inner_folds_file": "artifacts/inner_folds.csv",
+    "inner_folds_sha256": "FE5F124982B50DFFF540F9A052DFD90ED94C116D1E0A43859E2C8CAFA42F54E6"
+  },
+  "group_assignments_file": "artifacts/group_assignments.csv",
+  "group_assignments_sha256": "EB7EB7D0E9DA6A3B2E1AB025440D8EC8DB6CD43123977265532AD2D3C44629A3"
+}

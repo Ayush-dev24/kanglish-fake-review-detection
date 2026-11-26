@@ -1,0 +1,13 @@
+# Label compatibility report
+
+The classifier target is **review veracity as operationalized by the source corpus**, with 0 genuine and 1 fake. The GESIS source separately records authorship and veracity. In the local 980 rows both classes have 490 human-authored English source reviews. An AI rewrite created each Kanglish view. Neither upstream human authorship nor conversion authorship supplies the class.
+
+| Source | Upstream label evidence | Mapping | Compatibility decision |
+|---|---|---|---|
+| GESIS | Source veracity, documented as truthful vs deceptive. The older matched phone subset is also confounded by owner/non-owner recruitment. | truthful→0, deceptive→1; verified row-wise in local 980 | Primary research construct. Secure exact source rights and methodology before a new fit. |
+| Amazon A | Candidate corpus has 10,500 each of `__label1__` and `__label2__` in the 21,000-row snapshot. Secondary literature attributes assignment to Amazon's customer team. Original rule details and row-level evidence are missing from the reviewed release. | Expected `__label1__`→1, `__label2__`→0. Require full keyed confirmation on the 2,000 rows. | Provisional construct overlap. Different evidence and domain; pooled supervision remains blocked. Do not equate this corpus with Salminen CG/OR or infer labels from purchase status. |
+| Restaurant C | Source `Real=1` for reviews taken from online users and `Real=0` for reviews written as fakes by four contributors. Online genuine is source-designated. | Expected `0`→1 and `1`→0; verify exact subset crosswalk. | Exploratory domain transfer only. Simulated deception, writers and collection channels are important confounds. |
+
+A normalized English join matched mapped labels and categories for 25 rendered Amazon A sample rows. This does not give complete upstream linkage or prove label reliability. Before authorizing pooled modeling, document the exact meaning and limitations of platform-derived labels, label agreement on a blind stratified source sample, and whether each source actually measures deliberate misrepresentation. If rights clear but equivalence remains unproven, allow a separate exploratory cross-source experiment only under an explicitly approved source-label transfer question. Report each source's raw labels and assumptions. Preserve the GESIS-only experiment as the primary in-source estimate.
+
+Sources for the definitions above are the [GESIS dataset card](https://huggingface.co/datasets/gesis/human-ai-review-deception), the [Amazon corpus description in the ACL Anthology](https://aclanthology.org/anthology-files/pdf/ranlp/2023.ranlp-1.73.pdf), and the [Restaurant corpus README](https://github.com/asiamina/FakeReviews-RestaurantDataset).

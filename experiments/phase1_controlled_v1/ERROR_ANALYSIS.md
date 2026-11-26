@@ -1,0 +1,7 @@
+# Error analysis
+
+The frozen nested GESIS OOF predictions contain 149 false positives and 157 false negatives out of 980. The frozen 100-row pilot contains 22 false positives and 20 false negatives. Its pre-existing error notes include false positives on highly emphatic praise and negative product-specific feedback, plus false negatives on firsthand-sounding trouble reports and purchase/delivery details. They describe observed wording, with no causal attribution. The older length classifier made the same error on 9 of the pilot's 22 false positives and 11 of its 20 false negatives. The 100 pilot reviews overlap the GESIS 980 development corpus.
+
+The scaffold saves each synthetic prediction with review ID, component, source, true label, predicted label and score. The fixtures are not suitable for substantive model-error analysis. No new errors were generated on real Amazon or restaurant reviews.
+
+For the approved run, sample both error directions with a fixed seed within source, length quartile, sentiment bucket and top score bands. Include correct controls and cases that switch labels after normalization. Keep labels and model scores away from the independent language reviewer. Code omissions/additions, changed polarity or negation, unnatural Kanglish, category clues, suspicious templates and ambiguous upstream label evidence separately. Reconcile disagreements in a reproducible rubric, record counts and denominators, and publish aggregate findings with source text withheld unless redistribution is cleared.

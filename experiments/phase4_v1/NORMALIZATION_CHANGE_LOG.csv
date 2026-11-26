@@ -1,0 +1,24 @@
+id,outer,start,end,original,normalized,language_tag,action,confidence,reason
+gesis:1762,0,53,60,aagutte,agutte,kannada,changed,candidate_context_supported,candidate with Kannada context
+gesis:1950,0,35,42,aagutte,agutte,kannada,changed,candidate_context_supported,candidate with Kannada context
+gesis:1041,0,72,79,aagutte,aagutte,kannada,retained,abstain,candidate lacks context
+gesis:424,0,29,36,aagutte,agutte,kannada,changed,candidate_context_supported,candidate with Kannada context
+gesis:1580,0,48,55,aagutte,agutte,kannada,changed,candidate_context_supported,candidate with Kannada context
+gesis:1777,0,81,88,aagutte,aagutte,kannada,retained,abstain,candidate lacks context
+gesis:936,1,23,30,aagutte,aagutte,kannada,retained,abstain,candidate lacks context
+gesis:936,1,118,124,aagide,agide,kannada,changed,candidate_context_supported,candidate with Kannada context
+gesis:1105,1,20,27,aagutte,agutte,kannada,changed,candidate_context_supported,candidate with Kannada context
+gesis:1015,2,50,57,aagutte,agutte,kannada,changed,candidate_context_supported,candidate with Kannada context
+gesis:1387,2,26,33,aagutte,agutte,kannada,changed,candidate_context_supported,candidate with Kannada context
+gesis:1387,2,74,82,maadbeku,madbeku,kannada,changed,candidate_context_supported,candidate with Kannada context
+gesis:1387,2,106,113,aagutte,agutte,kannada,changed,candidate_context_supported,candidate with Kannada context
+gesis:1940,3,8,14,aagide,aagide,kannada,retained,abstain,candidate lacks context
+gesis:1577,3,40,46,aagide,agide,kannada,changed,candidate_context_supported,candidate with Kannada context
+gesis:1027,4,68,75,aagutte,agutte,kannada,changed,candidate_context_supported,candidate with Kannada context
+gesis:988,4,92,98,aagide,agide,kannada,changed,candidate_context_supported,candidate with Kannada context
+gesis:986,4,38,45,aagutte,agutte,kannada,changed,candidate_context_supported,candidate with Kannada context
+gesis:1603,4,46,53,aagutte,aagutte,kannada,retained,abstain,candidate lacks context
+gesis:1049,4,38,45,aagutte,agutte,kannada,changed,candidate_context_supported,candidate with Kannada context
+gesis:376,4,28,35,aagutte,agutte,kannada,changed,candidate_context_supported,candidate with Kannada context
+gesis:2043,4,62,69,aagutte,agutte,kannada,changed,candidate_context_supported,candidate with Kannada context
+gesis:1945,4,132,138,aagide,agide,kannada,changed,candidate_context_supported,candidate with Kannada context

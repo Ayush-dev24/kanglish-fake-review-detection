@@ -1,0 +1,5 @@
+# Phase 4 handoff
+
+Phase 2 and temp2 reference predictions matched by hash and the six reference macro-F1 values reproduced from aligned held-out predictions. Phase 4 ran A–H on exactly those ID/group/fold assignments. CPU encoding and training completed locally. The preserved previous MuRIL hybrid and the new D configuration both reached 0.7010 macro F1. Relative to the historical character LR, D gained 0.0031 with a paired interval of [−0.0010, +0.0077]. E had the same rounded F1 and 16 stress flips versus 15 for D. Original character LR remains the practical reference.
+
+The research team should arrange independent speaker review of the candidate mappings, all 18 edits, retained examples and the distinct spelling and meaning-changing probes. Record context-dependent judgments before revising the rule dictionary. Preserve the current run as exploratory. Any externally validated revision needs its own evaluation. No reserved holdout, Amazon A, Restaurant C, Dataset D or STAR-IL examples entered training.

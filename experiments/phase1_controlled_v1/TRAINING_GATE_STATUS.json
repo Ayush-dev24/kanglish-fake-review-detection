@@ -1,0 +1,187 @@
+{
+  "gate_id": "phase1b_training_gate",
+  "gate_date": "2026-11-26",
+  "overall_decision": "AUTHORIZED_FOR_LOCAL_ACADEMIC_TRAINING",
+  "reason": "GESIS exact upstream revision identified and verified (bd37e9021b0126cb4429131ec4a6dc2adbe9a7f5). Downstream GESIS distribution declares MIT; upstream OSF dataset (osf.io/29euc/) declares CC BY 4.0. Co-author Maximilian Maurer confirms GESIS inherits licensing from the original Soldner et al. dataset. He considers properly documented non-commercial academic use likely permissible but explicitly states he cannot provide a legal guarantee. He requests MIT licensing for published derivatives. MIT license authorizes private local academic training, derivative text processing, model-weight distribution, and dataset redistribution with attribution. Independent speaker validation 0/980 pending (blocker for research claims/publication, not for local training). Reserved GESIS 100 holdout locked and untouched. Author warns automatic/AI-assisted translation may produce unnatural Kanglish and limit real-world applicability claims.",
+  "combined_dataset_verified": {
+    "file": "restore/kanglish_combined_3088.csv",
+    "sha256": "63F7804C18E1032CD6257D184983A7154391B863AA717135C606558C99AFC45D",
+    "sha256_verified": true,
+    "total_rows": 3088,
+    "all_labels_verified": true,
+    "all_provenance_crosswalked": true,
+    "amazon_label_mismatches": 0,
+    "restaurant_label_mismatches": 0,
+    "gesis_label_mismatches": 0
+  },
+  "source_decisions": {
+    "gesis": {
+      "eligibility": "LOCAL_TRAINING_APPROVED",
+      "local_training_authorized": true,
+      "authorization_reference": "Downstream MIT license (Copyright 2026 GESIS – Leibniz Institute for the Social Sciences); upstream OSF CC BY 4.0 (osf.io/29euc/); upstream commit bd37e9021b0126cb4429131ec4a6dc2adbe9a7f5; author correspondence (Maurer) confirms GESIS inherits licensing from original Soldner et al. dataset — non-commercial academic use likely permissible, no legal guarantee, MIT requested for published derivatives",
+      "license_basis": "Downstream MIT (Copyright 2026 GESIS – Leibniz Institute for the Social Sciences); upstream OSF CC BY 4.0 (osf.io/29euc/); author correspondence (Maurer) — licensing inheritance confirmed, no unconditional legal guarantee",
+      "license_url": "https://raw.githubusercontent.com/gesiscss/human-ai-review-deception/main/LICENSE",
+      "reason": "Downstream MIT license explicitly permits use, copy, modify, merge, publish, distribute, sublicense with attribution. Upstream OSF declares CC BY 4.0 requiring attribution. Co-author Maximilian Maurer confirms GESIS inherits licensing from original Soldner et al. dataset; considers properly documented non-commercial academic use likely permissible but cannot provide legal guarantee; requests MIT licensing for published derivatives. No explicit restrictions on local academic training or derivative text processing found. All integrity checks passed. Not unconditional legal authorization.",
+      "upstream_revision": "bd37e9021b0126cb4429131ec4a6dc2adbe9a7f5",
+      "source_revision_verified": {
+        "hf_dataset": "gesis/human-ai-review-deception",
+        "hf_commit_sha": "bd37e9021b0126cb4429131ec4a6dc2adbe9a7f5",
+        "hf_last_modified": "2026-07-31T09:01:02.000Z",
+        "hf_api_sha": "bd37e9021b0126cb4429131ec4a6dc2adbe9a7f5",
+        "github_repo": "https://github.com/gesiscss/human-ai-review-deception",
+        "upstream_osf_url": "https://osf.io/29euc/",
+        "upstream_osf_license": "CC BY 4.0",
+        "upstream_paper_doi": "https://doi.org/10.1371/journal.pone.0277869",
+        "upstream_file": "reviews_extracted_features.csv",
+        "upstream_file_local_path": "hug/reviews_extracted_features.csv",
+        "upstream_file_size_bytes": 40613957,
+        "upstream_file_sha256": "174048c05043a016cbd1736e47bf928d532b822c3944669cf50091c093d0aee4",
+        "upstream_file_schema": "review_id, strategy, source, label, veracity_label, review, scores, predictions, + linguistic features (elfen)",
+        "license": "MIT (Copyright 2026 GESIS – Leibniz Institute for the Social Sciences)",
+        "hf_gated": false,
+        "hf_downloads": 90,
+        "paper": "Comparing Human and AI Deception in Online Reviews (KONVENS 2026)",
+        "paper_authors": "Linus Netze, Maximilian Maurer, Felix Soldner, Claudia Wagner",
+        "citation": "@inproceedings{netze2026human, title={Comparing Human and AI Deception in Online Reviews}, author={Netze, Linus and Maurer, Maximilian and Soldner, Felix and Wagner, Claudia}, booktitle={To Appear: Proceedings of the 22nd Conference on Natural Language Processing (KONVENS 2026)}, year={2026}}",
+      "author_correspondence": {
+        "correspondent": "Maximilian Maurer (co-author, GESIS human-ai-review-deception)",
+        "findings": [
+          "GESIS inherits licensing from the original Soldner et al. dataset",
+          "Properly documented non-commercial academic use likely permissible",
+          "Cannot provide a legal guarantee",
+          "Requests MIT licensing for published derivatives",
+          "Warns automatic and AI-assisted translation may produce unnatural Kanglish and limit real-world applicability claims"
+        ],
+        "not_unconditional_legal_authorization": true,
+        "documentation": "GESIS_AUTHOR_CORRESPONDENCE.md"
+      }
+      },
+      "local_dev_file": {
+        "file": "fake_review_detection/research_package/kanglish_fake_genuine_980.csv",
+        "sha256": "0D000386EDD376AAAAEFD755FFAACD3BCDB4E926E2F576DD7A50D5D2CA3ACD6F",
+        "total_rows": 980,
+        "source_review_id_range": "249-2080",
+        "all_source_review_ids_unique": true,
+        "label_veracity_mismatches": 0,
+        "label_distribution": {"0_genuine": 490, "1_fake": 490},
+        "source_veracity_distribution": {"truthful": 490, "deceptive": 490},
+        "all_source_authorship": "human",
+        "conversion_method": "ChatGPT English-to-Kanglish rewrite",
+        "independent_speaker_validation": "0/980 rows completed"
+      },
+      "upstream_row_matching": {
+        "status": "COMPLETE",
+        "total_upstream_rows": 17835,
+        "unique_upstream_review_ids": 1189,
+        "entries_per_review_id": 15,
+        "human_entries": 1189,
+        "llm_entries": 16646,
+        "matched_local_records": 980,
+        "missing_ids": 0,
+        "text_mismatches": 0,
+        "veracity_mismatches": 0,
+        "authorship_mismatches": 0,
+        "matching_fields": ["source_review_id ↔ review_id", "english_review ↔ review (Text portion)", "source_veracity ↔ veracity_label"]
+      },
+      "permissions": {
+        "private_local_academic_training": "AUTHORIZED - MIT license permits use",
+        "derivative_text_processing": "AUTHORIZED - MIT license permits modify, merge",
+        "model_weight_distribution": "AUTHORIZED - MIT license permits sublicense, sell",
+        "dataset_redistribution": "AUTHORIZED_WITH_ATTRIBUTION - MIT license permits distribute with copyright notice",
+        "research_claims_publication": "BLOCKED - independent speaker validation 0/980 pending"
+      },
+      "required_actions": [
+        "Complete blinded Kannada-speaker validation (0/980 rows completed) for research claims",
+        "Assign separate custodian for reserved GESIS 100 holdout"
+      ],
+      "dependency_on_amazon_a": false,
+      "dependency_on_restaurant_c": false,
+      "blank_metadata_rows": 880,
+      "blank_metadata_fields": ["phone_model", "brand", "review_rating", "source_ownership", "matched_pair_id"],
+      "all_metadata_excluded_from_model_input": true
+    },
+    "amazon_a": {
+      "eligibility": "BLOCKED",
+      "reason": "No explicit dataset license identified; original label-assignment methodology unconfirmed; provenance rights_status=unverified for all 2,000 rows",
+      "provenance_label_mismatches": 0,
+      "provenance_rows_verified": 2000
+    },
+    "restaurant_c": {
+      "eligibility": "EXPLORATORY_ONLY",
+      "reason": "No explicit license identified; 108-review corpus with simulated deception by four identified contributors; Real=0/Real=1 inversion requires crosswalk verification; reviewer 0 authored all 55 fake reviews (writer confound)",
+      "training_role": "none",
+      "evaluation_role": "scoring_once_after_protocol_freeze_and_permission",
+      "provenance_label_mismatches": 0,
+      "provenance_rows_verified": 108
+    },
+    "dataset_d": {
+      "eligibility": "EXCLUDED",
+      "reason": "Task instruction: exclude Dataset D from every intake, similarity pass, fit, and evaluation"
+    },
+    "star_il": {
+      "eligibility": "EXCLUDED",
+      "reason": "Task instruction: keep STAR-IL discussion independent of classifier training"
+    },
+    "reserved_gesis_100": {
+      "eligibility": "LOCKED",
+      "reason": "Source-body file not opened or hashed; separate custodian required for label-blind conversion; no reserved IDs, file bytes, content hashes, or model evaluation accessed",
+      "development_reserved_overlap": 0
+    }
+  },
+  "real_data_training_permitted": true,
+  "training_scope": "private_local_academic_training_only",
+  "training_completed": true,
+  "training_date": "2026-11-26",
+  "training_run_dir": "experiments/phase2_v1/run_gesis_v2",
+  "training_corpus": "gesis",
+  "training_rows": 980,
+  "training_best_cell": "char_lr",
+  "training_results": {
+    "nested_selected": {"accuracy": 0.6989795918367347, "macro_f1": 0.69897927840408, "roc_auc": 0.770295710120783},
+    "char_lr": {"accuracy": 0.6979591836734694, "macro_f1": 0.6979579256889866, "roc_auc": 0.7762723865056227},
+    "multinomial_nb": {"accuracy": 0.7, "macro_f1": 0.6999987505154124, "roc_auc": 0.7734443981674302},
+    "linear_svm": {"accuracy": 0.6959183673469388, "macro_f1": 0.6959069686077362, "roc_auc": 0.7725364431486881},
+    "hybrid": {"accuracy": 0.6938775510204082, "macro_f1": 0.6938660757796002, "roc_auc": 0.7765805914202416},
+    "dual_lr": {"accuracy": 0.6918367346938775, "macro_f1": 0.6918354512097094, "roc_auc": 0.7778009162848812},
+    "combined_lr": {"accuracy": 0.6918367346938775, "macro_f1": 0.6918161976641508, "roc_auc": 0.7760308204914619},
+    "normalized_lr": {"accuracy": 0.6908163265306122, "macro_f1": 0.6908082780163998, "roc_auc": 0.7752478134110787},
+    "word_lr": {"accuracy": 0.6857142857142857, "macro_f1": 0.6856815578465063, "roc_auc": 0.7606289046230738}
+  },
+  "training_vs_historical": {
+    "historical_accuracy": 0.694898,
+    "historical_macro_f1": 0.694882,
+    "best_gesis_accuracy": 0.7,
+    "best_gesis_macro_f1": 0.6999987505154124,
+    "best_gesis_cell": "multinomial_nb",
+    "improvement_over_historical_accuracy": 0.005102,
+    "improvement_over_historical_macro_f1": 0.005117
+  },
+  "model_artifact": {
+    "path": "experiments/phase2_v1/run_gesis_v2/model.joblib",
+    "manifest_sha256": "fd27b7bdd88053b0b5ac9edca30059d7d9b277d5f1e27fee9227110bc47286ac"
+  },
+  "existing_results_preserved": true,
+  "frozen_model_sha256": "FA0B510488B652563D643B7365CD80D7F232E769AD14A4590D8FE85A0B337516",
+  "frozen_model_status": "hardened_frozen_before_reserved_body_access",
+  "historical_baseline_reproduced": true,
+  "historical_accuracy": 0.694898,
+  "historical_macro_f1": 0.694882,
+  "nested_selection_accuracy": 0.687755,
+  "nested_selection_macro_f1": 0.687734,
+  "nested_selection_roc_auc": 0.770287,
+  "transliteration_ablation": {
+    "normalized_minus_original_macro_f1_delta": -0.01839,
+    "normalized_interval": [-0.03245, -0.00408],
+    "dual_minus_original_macro_f1_delta": -0.00815,
+    "dual_interval": [-0.02031, 0.00211],
+    "conclusion": "no_transliteration_improvement_supported"
+  },
+  "human_actions_required": [
+    "Complete blinded Kannada-speaker validation (0/980 rows completed) for research claims",
+    "Assign separate custodian for reserved GESIS 100 holdout",
+    "Restore Git repository and create research/fake-genuine-detection branch",
+    "Obtain equivalent exact-source permissions for Amazon A and Restaurant C",
+    "Collect independently authored natural Kanglish across Amazon products and Indian restaurants",
+    "Pre-register and fund GPU transformer comparison if still required"
+  ]
+}

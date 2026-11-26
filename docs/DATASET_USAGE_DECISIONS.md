@@ -1,0 +1,10 @@
+# Source usage decisions
+
+Phase 1B supplied the verified 3,088-row export and reconciled all 3,088 source label mappings. This phase reused that determination. The training entry point checks the current per-source decision before opening the merged export. It accepts only GESIS for real training.
+
+Both official GESIS distributions declare MIT downstream; the upstream OSF dataset (osf.io/29euc/) declares CC BY 4.0. The Hugging Face documentation commit bd37e9021b0126cb4429131ec4a6dc2adbe9a7f5 identifies a published revision. Co-author Maximilian Maurer confirms GESIS inherits licensing from the original Soldner et al. dataset. He considers properly documented non-commercial academic use likely permissible but explicitly states he cannot provide a legal guarantee. He requests MIT licensing for published derivatives. The available provenance does not link that revision to the local source snapshot or establish which terms govern the underlying participant texts and their Kanglish conversions. Private local training remains pending custodian certification. Public redistribution, speaker validation, a new Git repository, and unrelated source permissions are separate decisions. Author warns automatic/AI-assisted translation may produce unnatural Kanglish and limit real-world applicability claims.
+
+Record the applicable upstream revision and the supporting basis for private local training on translated participant text. Keep publication and redistribution decisions independent. Amazon A stays outside training until its own permissions and construct equivalence are established. Restaurant C stays evaluation-only after a separate authorization. The reserved GESIS 100, D and STAR-IL are outside this runner.
+
+[Official dataset revision](https://huggingface.co/datasets/gesis/human-ai-review-deception/commit/bd37e9021b0126cb4429131ec4a6dc2adbe9a7f5) · [Official GitHub repository](https://github.com/gesiscss/human-ai-review-deception) · [Original paper](https://doi.org/10.1371/journal.pone.0277869) · [Upstream OSF dataset (CC BY 4.0)](https://osf.io/29euc/) · [Author correspondence findings](GESIS_AUTHOR_CORRESPONDENCE.md)
+

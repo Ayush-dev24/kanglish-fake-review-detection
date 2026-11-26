@@ -1,0 +1,24 @@
+# Dataset readiness audit
+
+**Decision on 26 November 2026.** Strong enough for a structural audit and synthetic engineering. The exact-source usage gates for real training and exploratory real evaluation remain unresolved.
+
+| Source | Requested role | Evidence inspected | Readiness |
+|---|---|---|---|
+| GESIS 980 | Development | Entire local development CSV, documentation and saved audits | 980 verified, 490/490. Source veracity agrees with all targets. Every English source is recorded as human-authored. Every Kanglish row is recorded as a ChatGPT rewrite. Rights decision pending. |
+| Amazon A 2,000 | Candidate development | Library schema and rows, current merge audit, 1,780-row local Kanglish-only output, 21,000-row candidate upstream TSV | 1,000/1,000 across 30 categories and 1,979 Amazon groups per current merge audit. Full subset linkage and exact upstream usage approval pending. |
+| Restaurant C 108 | Separate exploratory evaluation | Current merge audit, complete 110-row local candidate upstream file and source README | Merge audit reports 55 fake and 53 genuine. The 110-row file has 55/55 and two normalized exact groups, consistent with the count difference. The exact retained membership and usage approval remain pending. |
+| Dataset D and STAR-IL | Excluded | Project restrictions | Outside Phase 1 modeling and evaluation. |
+| Reserved GESIS 100 | Locked | Existing documentation only | No reserved IDs, file bytes, content hashes or model evaluation accessed during Phase 1. |
+
+The exact Library item is `kanglish_combined_3088.csv`. Its read view exposes the header and the start of the GESIS block: index, opaque review ID, paired Kanglish/English, numeric label, source, category and group ID. The current [merge audit](https://chatgpt.com/library?file_id=libfile_ad8448511ad481919fb831f537bba432&account_id=personal) reports 3,088 total (1,545 fake, 1,543 genuine), zero exact normalized Kanglish duplicates, an empty near-duplicate list and zero reserved overlap. These are inherited audit facts. The read view truncated at 1,035 rendered lines during the GESIS segment, and the full-byte transfer failed at DNS. The merged SHA-256 `63f7804c18e1032cd6257d184983a7154391b863aa717135c606558c99afc45d` remains an expected digest from that audit. [Combined export](https://chatgpt.com/library?file_id=libfile_79c1397056b8819188c7837daf05abaf&account_id=personal).
+
+The local GESIS file had zero duplicate source IDs, zero blank required fields including both texts and assigned group, and zero normalized exact duplicate groups in each view. There are 930 declared groups, maximum size two. Brand, model, rating, ownership and pair ID are each blank in 880 rows. Complete writer/session grouping cannot be established. Existing audited near-duplicate screening at 0.85 reported zero candidates. The 1,780-row Amazon conversion file has unique nonempty IDs and no normalized exact Kanglish duplicates. Its SHA-256 matches the earlier audit's upload digest. It contains neither English nor labels/groups. The local raw Amazon snapshot has 21,000 rows, 30 categories, no missing selected fields, and six normalized exact English groups with no conflicting labels. Its 2,000-row intended subset needs a keyed join audit. The restaurant upstream has three restaurant groups and four identified fake reviewers. Read-only results are reproducible with `audit_inputs.py`.
+
+A 25-row convenience sample from the rendered Amazon A export matched the raw TSV on normalized English, category and mapped label. One additional rendered row was incomplete. This establishes a source fingerprint and a spot check of the mapping. An exact 2,000-row keyed join and linkage audit remain pending.
+
+The GESIS dataset card on Hugging Face says MIT, but the local package lacks the exact upstream pinned snapshot/revision and a complete rights decision for translated derivatives. Amazon's public 21,000-row corpus mirror and secondary label documentation identify the format. A license establishing the intended use of the exact mirror and derivatives was not verified. The Restaurant C upstream repository documents authorship procedures and citation without an explicit license in the inspected repository listing. A paper's license and a dataset's publicly accessible URL do not establish the exact subset's permissions. [GESIS source](https://huggingface.co/datasets/gesis/human-ai-review-deception) · [Amazon source candidate](https://github.com/aayush210789/Deception-Detection-on-Amazon-reviews-dataset) · [Restaurant source](https://github.com/asiamina/FakeReviews-RestaurantDataset).
+
+Archive the source/version and the written decision for each permitted activity. A read-only audit from this directory can verify the combined export when its exact bytes are available:
+```powershell
+python -B experiments/phase1_controlled_v1/audit_inputs.py --combined "C:\path\kanglish_combined_3088.csv"
+```

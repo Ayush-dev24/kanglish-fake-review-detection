@@ -1,0 +1,3 @@
+# CPU resource measurements
+
+MuRIL encoding and setup took 550.0 s for 1815 unique input strings, with peak process working set 981.86 MiB. Phase 4 fitting, calibration and prediction took 41.3 s and observed 387.74 MiB peak working set in its separate process. The CPU encoder used batch 12, three torch threads, 128 tokens and attention-mask mean pooling followed by L2 normalization. The checkpoints, prior reports, folds and predictions were available; compatible per-text Phase 3 embeddings were absent in the inspected directories. The local cache keys exact UTF-8 text hashes and stores vectors once per input. Text changes produce new keys. See encoding.json for cache digest and checkpoint hashes.
