@@ -2,21 +2,24 @@
 
 **Project:** Kanglish Fake-Review Detection  
 **Model:** gesis980-charlr-1.0.0  
-**Last updated:** 2026-11-26  
+**Last updated:** 2026-12-04
+
 **Branch:** main (stable reference)
 
 ## Current Status
 
 | Dimension | Status | Details |
 |-----------|--------|---------|
-| Technical implementation | Complete | All 9 phases implemented, 40/40 tests passing |
+| Technical implementation | Complete | GESIS-980 local research application |
 | Application | Complete | 6-page SPA, backend API, responsive UI |
-| Testing | Complete | 8 + 18 + 9 = 40 tests, all passing |
+| Release testing | Complete | Archived audit reports 40 named checks plus a separate browser workflow |
 | Documentation | Complete | README, API docs, user guide, setup guide, limitations |
 | Frozen model | Locked | gesis980-charlr-1.0.0, SHA-256 verified |
-| Scientific validation | Pending | Independent speaker validation 0/980 rows |
+| Scientific validation | Pending | Dedicated two-reader linguistic assessment prepared; results pending |
 | Natural-Kanglish evaluation | Pending | Not yet performed |
-| External validation | Pending | No independent population tested |
+| External validation | Pending | Grouped development results do not establish performance on an independent population |
+
+The separate dataset expansion feasibility study is closed. No expanded classifier was trained or evaluated. The frozen reference remains unchanged, and no access to the reserved GESIS holdout is authorized.
 
 ## Completed Milestones
 
@@ -32,13 +35,11 @@
 
 ## Blocking Items (Scientific Validation)
 
-- [ ] Independent Kannada-speaker validation (0/980 rows)
+- [ ] Complete the dedicated Kannada-speaker assessment; earlier feedback is not paired validation of the frozen development text
 - [ ] Natural-Kanglish data collection and evaluation
-- [ ] Amazon A permissions resolution
-- [ ] STAR-IL permissions resolution
-- [ ] Reserved GESIS 100 holdout custodian assignment
 - [ ] Literature survey and research gap verification
+- [ ] Guide and custodian review before releasing research reports or manuscript materials
 
 ## Next Release
 
-No release planned until scientific validation items are addressed.
+No new model release is planned. The local institutional report and manuscript drafts are review materials, not repository deliverables. Research data, model binaries, reviewer records, and drafts are not part of this documentation update.

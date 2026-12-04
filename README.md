@@ -54,7 +54,7 @@ The current reference implementation is a fully developed, locally runnable rese
 | Technical development | Completed |
 | Independent scientific validation | Pending |
 
-> **Research-use notice:** This application provides experimental diagnostic scores. Its predictions must not be interpreted as conclusive evidence that an individual review is fraudulent.
+> **Research-use notice:** This application provides diagnostic scores only. Each successful screening response has the operational status `insufficient_evidence`. Scores do not establish that an individual review is fraudulent.
 
 ---
 
@@ -120,18 +120,11 @@ The reference model uses human-authored English source reviews from the GESIS Hu
 
 The reserved holdout is maintained separately under custodian control and is not used for model development, hyperparameter tuning or model selection.
 
-### Extended Dataset Resources
+### Research Scope
 
-A separate research track contains additional converted review resources.
+GESIS-980 is the reference model for this application. The separate dataset expansion feasibility study is closed; it did not train or evaluate an expanded classifier. The earlier 100-review pilot is not the reserved GESIS holdout, which remains locked.
 
-| Source | Records | Intended Role |
-|---|---:|---|
-| GESIS | 980 | Reference development corpus |
-| Amazon A | 2,000 | Candidate expanded training corpus |
-| Restaurant C | 108 | Exploratory cross-domain evaluation |
-| **Combined inventory** | **3,088** | **Separate experimental track** |
-
-The expanded dataset is not part of the frozen GESIS-980 model. Additional source usage remains subject to licensing and methodological clearance.
+The bilingual snapshot documents source lineage, but some Kanglish wording differs from the frozen training input. The two versions are not interchangeable.
 
 ---
 
@@ -397,7 +390,7 @@ Open the local application at:
 
 **http://127.0.0.1:8000/**
 
-If the frozen model artifact is excluded from this collaboration repository, obtain it through the research team's approved internal distribution process.
+The collaboration repository does not ship the frozen model or the offline archive. Obtain them only through the research team's approved internal distribution process. Without the frozen model, `/health` and screening endpoints return HTTP 503.
 
 ---
 
@@ -407,15 +400,12 @@ If the frozen model artifact is excluded from this collaboration repository, obt
 |---|---|---|
 | GET | `/health` | Application health and availability |
 | GET | `/model-info` | Frozen model metadata |
+| GET | `/research-metrics` | Archived grouped development metrics |
 | POST | `/screen` | Individual review screening |
 | POST | `/screen-batch` | Batch review screening |
 | POST | `/normalization-diagnostic` | Token-level normalization analysis |
 
-Interactive API documentation is available through the locally running FastAPI service.
-
-```text
-http://127.0.0.1:8000/docs
-```
+This contract applies to the verified local release. Interactive FastAPI documentation is disabled. Send review text in a JSON request body, not a URL query. See the [release README](release/README.md) for input limits and response behavior.
 
 ---
 
@@ -485,25 +475,19 @@ The GESIS-980 reference is preserved independently of all future expanded-datase
 
 ### Ongoing Research
 
-- [ ] Independent human validation of two 50-review samples
+- [ ] Complete the prepared two-reader linguistic assessment on the same frozen development pairs
 - [ ] Linguistic normalization and spelling-rule validation
 - [ ] Naturally authored Kanglish review collection
 - [ ] Independent truthful/deceptive label validation
 - [ ] Systematic literature survey
 - [ ] Research gap and novelty verification
-- [ ] Amazon A licensing clarification
-- [ ] STAR-IL licensing clarification
-- [ ] Independent expanded-model development
 
 ### Final Scientific Validation
 
 - [ ] Finalize independent evaluation protocol
-- [ ] Evaluate the reserved GESIS 100 holdout
 - [ ] Evaluate naturally authored Kanglish reviews
-- [ ] Analyze cross-dataset generalization
 - [ ] Complete statistical analysis
-- [ ] Prepare research manuscript
-- [ ] Submit to a suitable IEEE conference
+- [ ] Review the local manuscript draft and obtain required approvals before any submission
 
 ---
 
@@ -520,7 +504,7 @@ The project explicitly acknowledges the following limitations:
 7. Development cross-validation does not constitute independent external validation.
 8. Experimental fabricated reviews should not be equated with verified real-world fraudulent reviews.
 
-Correspondence with a GESIS dataset co-author also highlighted the potential effect of AI-assisted translation on linguistic naturalness and real-world applicability.
+Earlier linguistic feedback does not establish paired agreement, classifier accuracy, or generalization. See [project status](PROJECT_STATUS.md) for the pending validation work.
 
 These limitations motivate the ongoing independent validation and natural Kanglish collection work.
 
@@ -547,12 +531,7 @@ Repository visibility is private. Private repository access does not independent
 **Global Academy of Technology, Bengaluru**  
 Department of Computer Science and Engineering (Artificial Intelligence & Machine Learning)
 
-| Team Member | USN |
-|---|---|
-| Ayush | 1GA24CI021 |
-| Ganesh B R | 1GA24CI047 |
-| Churni A | 1GA24CI035 |
-| Harshitha Reddy | 1GA24CI055 |
+**Team members:** Ayush, Ganesh B R, Churni A, and Harshitha Reddy
 
 **Research Guide:** Prof. Chaitra R
 
@@ -571,7 +550,7 @@ KONVENS 2026.
 
 ### Original Upstream Research
 
-Soldner et al. (2022).
+Soldner, F., Kleinberg, B., and Johnson, S. D. (2022). *Confounds and overestimations in fake review detection: Experimentally controlling for product-ownership and data-origin.* PLOS ONE, 17(12), e0277869.
 
 - [Original PLOS ONE Research Article](https://doi.org/10.1371/journal.pone.0277869)
 - [Original Dataset — OSF](https://osf.io/29euc/)
@@ -583,11 +562,10 @@ Soldner et al. (2022).
 | Original Soldner et al. dataset | CC BY 4.0 |
 | GESIS downstream dataset | MIT |
 | Project source code | To be finalized by the research team |
-| Expanded datasets | Source-specific permissions pending |
 
 Applicable upstream attribution, copyright notices and downstream licensing conditions must be retained.
 
-Author correspondence supports properly documented non-commercial academic use but does not constitute unconditional legal authorization.
+These declarations do not by themselves authorize redistribution of project artifacts. See [dataset attribution](DATASET_ATTRIBUTION.md) and the [data access policy](DATA_ACCESS_POLICY.md).
 
 ---
 
