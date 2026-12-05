@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KangLens · GESIS-980 Research</title>
+<meta name="description" content="Local research screening for Romanized Kannada-English smartphone reviews using the frozen GESIS-980 reference.">
+<link rel="stylesheet" href="/static/fonts/fonts.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='none' stroke='%23B23C0E' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23B23C0E'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/styles.css">
+<link rel="stylesheet" href="/static/home.css">
+</head>
+<body class="home-active">
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="shell">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 34 34" fill="none"><circle cx="17" cy="17" r="15.5" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="17" r="6.5" fill="currentColor"/><path d="M17 1.5v6M17 26.5v6M1.5 17h6M26.5 17h6" stroke="currentColor" stroke-width="1.6"/></svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-name">Kang<em>Lens</em></span>
+        <span class="brand-sub">Kanglish research</span>
+      </div>
+    </div>
+
+    <nav class="nav" aria-label="Primary">
+      <button class="nav-item is-active" data-view="home" aria-current="page"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m3 10 9-7 9 7M5 9v12h5v-7h4v7h5V9"/></svg><span class="nav-label">Home</span></button>
+      <button class="nav-item" data-view="analyze"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m15 4 5 5-11 11H4v-5L15 4Z"/><path d="m12 7 5 5"/></svg><span class="nav-label">Analyze</span></button>
+      <button class="nav-item" data-view="batch"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span class="nav-label">Batch</span></button>
+      <button class="nav-item" data-view="dashboard"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 20V4m0 16h16M8 16v-4m5 4V7m5 9V9"/></svg><span class="nav-label">Dashboard</span></button>
+      <button class="nav-item" data-view="dataset"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg><span class="nav-label">Dataset</span></button>
+      <button class="nav-item" data-view="experiments"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 3h6m-5 0v6l-6 11h16L14 9V3M7 15h10"/></svg><span class="nav-label">Experiments</span></button>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="conn" id="connStatus" role="status">
+        <span class="conn-dot" id="connDot"></span>
+        <span id="connText">Checking backend…</span>
+      </div>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+        <span id="themeLabel">Dark mode</span>
+      </button>
+      <p class="sidebar-note">Frozen GESIS-980 reference<br>Character TF-IDF + logistic regression</p>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <main class="main" id="main" tabindex="-1">
+    <div class="workspace-bar"><div><span class="workspace-label">Workspace</span><span class="workspace-divider">/</span><span id="workspaceView">Home</span></div><span class="workspace-model">Private research</span></div>
+
+    <section class="view is-active home-view" id="view-home" aria-labelledby="homeTitle">
+      <header class="home-nav home-wrap">
+        <button class="home-wordmark" type="button" data-goto="home" aria-label="KangLens home">
+          <svg width="30" height="30" viewBox="0 0 34 34" fill="none" aria-hidden="true"><circle cx="17" cy="17" r="15" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="17" r="6" fill="currentColor"/><path d="M17 1v7m0 18v7M1 17h7m18 0h7" stroke="currentColor" stroke-width="1.5"/></svg>
+          <span>Kang<span>Lens</span></span>
+        </button>
+        <nav class="home-links" aria-label="Home navigation">
+          <a href="#home-how">How it works</a>
+          <button type="button" data-goto="dataset">The dataset</button>
+          <button class="home-theme" id="homeThemeToggle" type="button" aria-label="Switch to dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg></button>
+          <button class="home-open" type="button" data-goto="analyze">Open app <span aria-hidden="true">↗</span></button>
+        </nav>
+      </header>
+      <div class="home-hero home-wrap">
+        <div class="home-hero-copy">
+          <p class="home-eyebrow"><span aria-hidden="true"></span> Kanglish smartphone review research</p>
+          <h1 id="homeTitle">Read between<br>the <em>reviews.</em></h1>
+          <p class="home-intro">Look more closely at smartphone reviews written in Romanized Kannada-English. KangLens shows what the frozen GESIS-980 model can tell you, and where the evidence stops.</p>
+          <div class="home-hero-actions">
+            <button class="home-primary" type="button" data-goto="analyze">Analyze a review <span aria-hidden="true">→</span></button>
+            <button class="home-secondary" type="button" data-goto="batch">Batch analyze <span aria-hidden="true">↗</span></button>
+          </div>
+          <p class="home-local">Local research tool. Review text is not sent to third-party APIs.</p>
+        </div>
+        <div class="home-scene">
+          <div class="scene-top"><span class="scene-cross" aria-hidden="true">+</span><span>The review, under a lens</span><span class="scene-index" id="homeSceneIndex" aria-hidden="true">01 / 03</span></div>
+          <svg class="scene-optics" viewBox="0 0 520 500" fill="none" aria-hidden="true"><circle cx="290" cy="260" r="194" stroke="#48504B"/><circle cx="290" cy="260" r="161" stroke="#626B63" stroke-dasharray="1 8"/><circle class="optics-ring" cx="290" cy="260" r="128" stroke="#E78B58" stroke-width="2"/><path d="M290 45v52m0 326v52M75 260h52m326 0h52" stroke="#E78B58"/><path d="m414 385 68 68" stroke="#E78B58" stroke-width="26"/><path d="m414 385 68 68" stroke="#F2AC82" stroke-width="8"/><circle cx="290" cy="260" r="209" stroke="#48504B" stroke-dasharray="1 24"/></svg>
+          <div class="scene-paper scene-paper-back" aria-hidden="true"></div>
+          <div class="scene-paper scene-paper-front" aria-live="polite">
+            <div class="paper-label" id="homeSceneLabel">Input scope</div>
+            <p id="homeSceneText">Kanglish smartphone reviews, written in Latin script.</p>
+            <div class="paper-footer" id="homeSceneDetail">Not a Kannada-only or English-only screening tool.</div>
+          </div>
+          <div class="scene-callout"><span class="callout-line" aria-hidden="true"></span><span>A diagnostic is <strong>not a fraud verdict.</strong></span></div>
+          <div class="scene-bottom">
+            <div class="scene-switch" role="group" aria-label="Research overview">
+              <button type="button" aria-pressed="true" data-home-scene="input">Input</button>
+              <button type="button" aria-pressed="false" data-home-scene="method">Method</button>
+              <button type="button" aria-pressed="false" data-home-scene="output">Output</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <section class="home-stats-band" aria-labelledby="homeStatsTitle">
+        <div class="home-wrap">
+          <div class="home-stats-intro"><h2 class="home-section-label" id="homeStatsTitle">The frozen reference</h2><p>Archived grouped development results.</p></div>
+          <dl class="home-stats">
+            <div><dt>Development reviews</dt><dd id="homeCorpus">—</dd></div>
+            <div><dt>Overall accuracy</dt><dd id="homeAccuracy">—</dd></div>
+            <div><dt>Macro F1</dt><dd id="homeF1">—</dd></div>
+            <div><dt>ROC-AUC</dt><dd id="homeAuc">—</dd></div>
+          </dl>
+        </div>
+        <div class="home-stats-note home-wrap"><span id="homeStatsNote" role="status">Loading the local results archive…</span> <button class="linklike" id="homeStatsRetry" type="button" hidden>Retry</button></div>
+      </section>
+      <section class="home-how home-wrap" id="home-how" aria-labelledby="homeHowTitle">
+        <div class="home-section-head"><div><p class="home-section-label">How it works</p><h2 id="homeHowTitle" tabindex="-1">From text to a diagnostic</h2></div><p>Input checks come first. An eligible review may receive a diagnostic score, never a verdict.</p></div>
+        <ol class="home-steps">
+          <li><span class="step-number" aria-hidden="true">01</span><div class="step-visual step-input" aria-hidden="true"><span>Review text</span><i>Romanized Kanglish</i><div><b>Paste text</b><b>Scan image</b></div></div><h3>Bring a review</h3><p>Paste text, scan a Latin-script image locally, or open a CSV with up to 32 nonblank reviews.</p></li>
+          <li><span class="step-number" aria-hidden="true">02</span><div class="step-visual step-features" aria-hidden="true"><span>Text representation</span><div><i>3–5 character grams</i><i>TF-IDF</i><i>Logistic regression</i></div></div><h3>Inspect the diagnostic</h3><p>The frozen model uses character patterns. Spelling normalization is a separate comparison and does not change screening input.</p></li>
+          <li><span class="step-number" aria-hidden="true">03</span><div class="step-visual step-result" aria-hidden="true"><span>Operational status</span><strong>Insufficient evidence</strong><div><span>Research only</span><span>No automatic verdict</span></div></div><h3>Read it in context</h3><p>Confidence is not a verified probability of deception. Scores may be withheld for unsupported input.</p></li>
+        </ol>
+      </section>
+      <section class="home-research home-wrap" aria-labelledby="homeResearchTitle">
+        <div class="research-visual">
+          <div class="research-visual-head">GESIS-980 / development class balance</div>
+          <div class="research-counts"><div><span>490</span><small>Source-designated truthful</small></div><div><span>490</span><small>Source-designated deceptive</small></div></div>
+          <div class="research-balance" aria-hidden="true"><span></span><span></span></div>
+          <p>Equal class counts describe this research dataset, not the prevalence of deceptive reviews.</p>
+        </div>
+        <div class="research-copy"><p class="home-section-label">Research evidence</p><h2 id="homeResearchTitle">Read the results in context</h2><p>The dataset contains Kanglish conversions of human-written English reviews. The archived study does not establish accuracy on naturally written Kanglish or identify marketplace fraud.</p><button type="button" data-goto="experiments">Explore the experiments <span aria-hidden="true">↗</span></button></div>
+      </section>
+      <section class="home-end home-wrap"><div><p class="home-section-label">Local analysis</p><h2>Start with the words.</h2></div><button class="home-primary" type="button" data-goto="analyze">Open the analyzer <span aria-hidden="true">↗</span></button></section>
+      <footer class="home-footer home-wrap"><span>KangLens <span class="footer-divider">/</span> GESIS-980 research</span><p>Review images stay in the browser. The homepage uses archived results and does not run the model.</p><button type="button" data-goto="dataset">Data &amp; limitations <span aria-hidden="true">↗</span></button></footer>
+    </section>
+
+    <!-- ===== VIEW: ANALYZE ===== -->
+    <section class="view" id="view-analyze" aria-labelledby="analyzeTitle" hidden>
+      <header class="view-head">
+        <p class="kicker">01 / Analyze a review</p>
+        <h1 id="analyzeTitle">Review analyzer</h1>
+        <p class="lede">Screen a smartphone review written in Romanized Kannada and English.</p>
+        <p class="demo-note">Eligible reviews can receive GESIS-980 diagnostic scores. The operational status stays “Insufficient evidence” while independent validation is pending.</p>
+      </header>
+
+      <div class="analyze-grid">
+        <div class="analyze-input-col">
+          <div class="input-block">
+            <div class="input-toolbar">
+              <label for="reviewInput" class="field-label">Review text</label>
+              <div class="toolbar-actions">
+                <button class="btn btn-ghost btn-sm" id="ocrBtn" type="button">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 7l1.5-2.5h5L16 7"/></svg>
+                  Scan image
+                </button>
+                <input type="file" id="ocrFile" accept="image/*" hidden>
+              </div>
+            </div>
+            <textarea id="reviewInput" spellcheck="false" rows="7" maxlength="8000" placeholder="Type or paste a Kanglish smartphone review…" aria-describedby="charCount"></textarea>
+            <div class="input-meta">
+              <span id="charCount">0 / 8000</span>
+              <span class="input-hint">Romanized Kanglish smartphone reviews only</span>
+            </div>
+            <div class="ocr-panel" id="ocrPanel" hidden>
+              <div class="ocr-head">
+                <span class="field-label">Latin-script text · check before screening</span>
+                <button class="btn btn-ghost btn-sm" id="ocrCancel" type="button">Dismiss</button>
+              </div>
+              <img id="ocrPreview" alt="Uploaded review screenshot preview" hidden>
+              <p class="ocr-status" id="ocrStatus" role="status"></p>
+              <textarea id="ocrText" rows="4" aria-label="OCR extracted text"></textarea>
+              <div class="ocr-actions">
+                <button class="btn btn-secondary btn-sm" id="ocrUseBtn" type="button">Use this text</button>
+              </div>
+            </div>
+            <div class="input-actions">
+              <button class="btn btn-primary" id="analyzeBtn" type="button">Analyze review</button>
+              <button class="btn btn-secondary" id="resetBtn" type="button">Reset</button><span class="shortcut-hint"><kbd>Ctrl</kbd> <kbd>↵</kbd></span>
+            </div>
+            <p class="error-msg" id="analyzeError" role="alert" hidden></p>
+          </div>
+
+          <section class="samples" aria-labelledby="samplesTitle">
+            <h2 class="field-label" id="samplesTitle">Practice examples</h2>
+            <p class="sample-disclaimer">Illustrative Kanglish reviews, not dataset records. Selecting one fills the box without running the model.</p>
+            <div class="sample-list" id="sampleList"></div>
+          </section>
+        </div>
+
+        <div class="analyze-result-col">
+          <div class="result-empty" id="resultEmpty">
+            <div class="empty-lens" aria-hidden="true"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5M8 10.5h5m-2.5-2.5v5"/></svg></div><h2 class="result-empty-title">Screening guide</h2>
+            <p id="analyzeConnection" class="reference-note" role="status">Checking the local screening connection…</p>
+            <dl class="result-empty-facts">
+              <div><dt>Write in Kanglish</dt><dd>Use Latin script, at least 8 words and at least 40 characters after trimming. Include a Kanglish expression and a smartphone term.</dd></div>
+              <div><dt>Input checks</dt><dd>The frozen model also checks character coverage. Unsupported text gets no scores, not zero scores.</dd></div>
+              <div><dt>Read the result</dt><dd>Confidence of 0.80 or higher can show a diagnostic direction. It does not produce a fraud verdict.</dd></div>
+            </dl>
+          </div>
+          <article class="result" id="resultPanel" hidden aria-live="polite">
+            <p class="kicker">Screening result</p>
+            <h2 class="verdict" id="verdictText"></h2>
+            <p class="verdict-sub" id="verdictSub"></p>
+            <dl class="reference-metrics" id="probsTag" aria-label="Model diagnostic scores">
+              <div><dt>Fake-like</dt><dd id="fakeScore">Not provided</dd></div>
+              <div><dt>Genuine-like</dt><dd id="genuineScore">Not provided</dd></div>
+            </dl>
+            <div class="conf-block">
+              <div class="conf-head">
+                <span class="field-label">Diagnostic confidence</span>
+                <span class="conf-value" id="confValue">—</span>
+              </div>
+              <div class="conf-bar" role="img" aria-label="Confidence bar" id="confBar">
+                <div class="conf-fill" id="confFill"></div>
+                <div class="conf-ticks" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+              </div>
+              <p class="conf-note">A development-model signal, not a verified probability of deception. See <button class="linklike" data-goto="experiments">archived evaluation</button>.</p>
+            </div>
+            <div class="result-meta">
+              <span class="tag" id="directionTag">No diagnostic direction</span>
+            </div>
+            <p class="conf-note" id="decisionStatus">Operational status: <strong>Insufficient evidence</strong>. Diagnostic scores are not a verdict.</p>
+            <details class="signal-method" id="normalizationDetails">
+              <summary>Inspect spelling normalization</summary>
+              <p class="signals-note">This is a separate diagnostic. Proposed spelling changes are not fed into screening.</p>
+              <div id="normalizationContent" aria-live="polite"></div>
+            </details>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== VIEW: BATCH ===== -->
+    <section class="view" id="view-batch" aria-labelledby="batchTitle">
+      <header class="view-head">
+        <p class="kicker">02 / Batch analysis</p>
+        <h1 id="batchTitle">Batch analysis</h1>
+        <p class="lede">Preview up to 32 nonblank reviews from a local CSV, then choose Screen reviews. The diagnostics export keeps row positions, not review text.</p>
+      </header>
+
+      <div class="batch-upload">
+        <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload CSV file">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 16V4m0 0l-4 4m4-4l4 4"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+          <p><strong>Drop a CSV here</strong> or click to browse</p>
+          <p class="dropzone-sub">UTF-8 · exactly one <code>text</code> or <code>review</code> column · max 32 nonblank reviews</p>
+          <input type="file" id="csvFile" accept=".csv" hidden>
+        </div>
+        <div class="batch-file-info" id="batchFileInfo" hidden>
+          <span id="batchFileName">—</span>
+          <button class="btn btn-secondary btn-sm" id="batchRun" type="button" disabled>Screen reviews</button>
+          <button class="btn btn-ghost btn-sm" id="batchClear" type="button">Remove</button>
+        </div>
+        <p class="error-msg" id="batchError" role="alert" hidden></p>
+        <div class="batch-progress" id="batchProgress" hidden>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          <p id="progressText" role="status" aria-live="polite">Processing…</p>
+        </div>
+      </div>
+
+      <div class="batch-results" id="batchResults" hidden>
+        <div class="batch-toolbar">
+          <p class="field-label" id="batchCount">0 reviews</p>
+          <div class="batch-toolbar-actions">
+            <button class="btn btn-secondary btn-sm" id="exportBtn" type="button">Export CSV</button>
+          </div>
+        </div>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable data table">
+          <table class="data-table" id="batchTable">
+            <thead><tr><th scope="col">#</th><th scope="col">Review</th><th scope="col">Status</th><th scope="col">Diagnostic direction</th><th scope="col">Confidence</th></tr></thead>
+            <tbody id="batchTableBody"></tbody>
+          </table>
+        </div>
+        <div class="pagination" id="pagination">
+          <button class="btn btn-ghost btn-sm" id="prevPage" type="button">← Previous</button>
+          <span id="pageInfo">Page 1 of 1</span>
+          <button class="btn btn-ghost btn-sm" id="nextPage" type="button">Next →</button>
+        </div>
+      </div>
+
+      <div class="batch-empty" id="batchEmpty">
+        <p class="result-empty-title">No batch yet</p>
+        <p>Choose a CSV to see screening diagnostics here. You can also paste reviews one at a time in <button class="linklike" data-goto="analyze">Analyze</button>.</p>
+      </div>
+    </section>
+
+    <!-- ===== VIEW: DASHBOARD ===== -->
+    <section class="view" id="view-dashboard" aria-labelledby="dashTitle">
+      <header class="view-head">
+        <p class="kicker">03 / Reference dashboard</p>
+        <h1 id="dashTitle">Reference overview</h1>
+        <p class="lede">The released GESIS-980 model, its archived development results, and the separate status of live screening.</p>
+      </header>
+      <div class="dash-grid">
+        <div class="dash-main">
+          <section class="chart-block" id="referenceMetrics" aria-labelledby="referenceMetricsTitle">
+            <h2 class="field-label" id="referenceMetricsTitle">Archived group-aware evaluation</h2>
+            <p class="reference-note" id="dashboardArchive" role="status">Loading the local results archive…</p>
+            <dl class="reference-metrics" id="dashboardMetrics" hidden>
+              <div><dt>Accuracy</dt><dd id="dashAccuracy"></dd></div>
+              <div><dt>Macro F1</dt><dd id="dashF1"></dd></div>
+              <div><dt>ROC-AUC</dt><dd id="dashAuc"></dd></div>
+            </dl>
+            <button class="linklike" type="button" data-goto="experiments">View the archived evaluation →</button>
+          </section>
+          <section class="chart-block" aria-labelledby="modelReferenceTitle">
+            <h2 class="field-label" id="modelReferenceTitle">Frozen model card</h2>
+            <dl class="meta-list">
+              <div><dt>Version</dt><dd><code id="modelIdentity">gesis980-charlr-1.0.0</code></dd></div>
+              <div><dt>Research target</dt><dd>Source-designated truthfulness or deception, not human versus AI authorship</dd></div>
+              <div><dt>Features</dt><dd>Lowercased character TF-IDF, 3–5 character grams, up to 10,000 features</dd></div>
+              <div><dt>Classifier</dt><dd>Logistic regression (<code>liblinear</code>, <code>C=0.25</code>)</dd></div>
+              <div><dt>Calibration</dt><dd>Average of three sigmoid-calibrated fold estimators</dd></div>
+              <div><dt>Screening input</dt><dd>Original text. The normalization panel does not change what the model receives.</dd></div>
+            </dl>
+            <details class="reference-details"><summary>Artifact identity (SHA-256)</summary><code>fd27b7bdd88053b0b5ac9edca30059d7d9b277d5f1e27fee9227110bc47286ac</code></details>
+            <p class="evidence-source">Source: final application model manifest.</p>
+          </section>
+        </div>
+        <aside class="dash-side">
+          <h2 class="field-label">Live screening</h2>
+          <p id="connectionDetail" role="status">Checking the local screening connection…</p>
+          <p class="reference-note">Live scores require the approved local GESIS-980 API. The model card and archived results are available even when that connection is off.</p>
+          <h3 class="field-label">Decision policy</h3>
+          <p class="reference-note">The operational result is <strong>Insufficient evidence</strong>. For eligible input, a score describes similarity to source-labelled patterns, not whether a purchase or experience actually occurred.</p>
+          <button class="linklike" type="button" data-goto="analyze">Open screening guide →</button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===== VIEW: DATASET ===== -->
+    <section class="view" id="view-dataset" aria-labelledby="datasetTitle">
+      <header class="view-head">
+        <p class="kicker">04 / Dataset</p>
+        <h1 id="datasetTitle">Dataset explorer</h1>
+        <p class="lede">Understand the development cohort without opening private review text.</p>
+      </header>
+      <div id="datasetContent">
+        <div id="datasetBody">
+          <div class="dataset-grid">
+            <div class="dataset-main">
+              <div class="stat-row">
+                <div class="stat"><span class="stat-num">980</span><span class="stat-label">Development reviews</span></div>
+                <div class="stat"><span class="stat-num">490</span><span class="stat-label">Source-designated deceptive</span></div>
+                <div class="stat"><span class="stat-num">490</span><span class="stat-label">Source-designated truthful</span></div>
+                <div class="stat"><span class="stat-num">900</span><span class="stat-label">Recorded development groups</span></div>
+              </div>
+              <div class="chart-block">
+                <h2 class="field-label">Class balance: 490 / 490</h2>
+                <div class="balance-strip" aria-hidden="true"></div>
+                <p class="chart-note">50% source-designated deceptive · 50% source-designated truthful</p>
+              </div>
+               <div class="chart-block">
+                 <h2 class="field-label">From English to Kanglish</h2>
+                 <p class="chart-note">Human-written English smartphone reviews were rewritten with AI assistance. The labels describe the source review condition, not who produced the Kanglish wording.</p>
+               </div>
+              <section class="chart-block" aria-labelledby="versionAuditTitle">
+                <h2 class="field-label" id="versionAuditTitle">Which text version was used?</h2>
+                 <p class="reference-note">The frozen input snapshot is the training reference. The bilingual provenance archive is a separate version and should not be substituted for it.</p>
+              </section>
+            </div>
+            <aside class="dataset-side">
+              <h2 class="field-label">Provenance &amp; splits</h2>
+              <dl class="meta-list">
+                <div><dt>Source</dt><dd>GESIS-980 development snapshot</dd></div>
+                <div><dt>Evaluation</dt><dd>Grouped development out-of-fold estimates</dd></div>
+                 <div><dt>Label 0</dt><dd>Source-designated truthful</dd></div>
+                 <div><dt>Label 1</dt><dd>Source-designated deceptive</dd></div>
+              </dl>
+               <p class="side-note">No private corpus samples, author IDs, or reserved evaluation rows are exposed in this UI.</p>
+               <p class="side-note">Accuracy on independently written Kanglish has not been established. No reviews from the proposed expansion are part of the frozen model.</p>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== VIEW: EXPERIMENTS ===== -->
+    <section class="view" id="view-experiments" aria-labelledby="expTitle">
+      <header class="view-head">
+        <p class="kicker">05 / Experiments</p>
+        <h1 id="expTitle">Model experiments</h1>
+        <p class="lede">Archived GESIS-980 development results. Available offline; this page never runs the model.</p>
+      </header>
+      <div id="expContent">
+        <p class="loading-msg" id="expLoading" role="status">Loading archived metrics…</p>
+        <div id="expBody" hidden>
+          <div class="exp-section">
+            <h2 class="exp-h">Character LR · grouped development</h2>
+            <p class="exp-sub" id="baselineMeta">Archived out-of-fold summary for 980 converted reviews.</p>
+            <figure class="experiment-chart" aria-labelledby="experimentChartTitle" aria-describedby="experimentChartNote">
+              <figcaption>
+                <h3 id="experimentChartTitle">Development accuracy and coverage</h3>
+                <p>Archived GESIS-980 results. Confidence threshold for selection: 0.80.</p>
+              </figcaption>
+              <div class="experiment-chart-axis" aria-hidden="true">
+                <span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span>
+              </div>
+              <ul class="experiment-chart-rows">
+                <li>
+                  <div class="experiment-chart-label"><span>Overall accuracy <small id="overallCount"></small></span><strong id="overallValue"></strong></div>
+                  <div class="experiment-chart-track" aria-hidden="true"><span id="overallBar" class="experiment-chart-bar"></span></div>
+                </li>
+                <li>
+                  <div class="experiment-chart-label"><span>Coverage at threshold <small id="coverageCount"></small></span><strong id="coverageValue"></strong></div>
+                  <div class="experiment-chart-track" aria-hidden="true"><span id="coverageBar" class="experiment-chart-bar"></span></div>
+                </li>
+                <li>
+                  <div class="experiment-chart-label"><span>Accuracy among selected <small id="selectedCount"></small></span><strong id="selectedValue"></strong></div>
+                  <div class="experiment-chart-track" aria-hidden="true"><span id="selectedBar" class="experiment-chart-bar"></span></div>
+                </li>
+              </ul>
+              <p class="chart-note" id="experimentChartNote">The selected-case accuracy uses only reviews meeting the confidence threshold. It is not overall accuracy. These results predate the app's input checks.</p>
+            </figure>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable data table">
+              <table class="data-table" id="expBaselineTable">
+                <thead><tr><th scope="col">Metric</th><th scope="col">Value</th><th scope="col">What it means</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+           </div>
+          <section class="exp-section" aria-labelledby="confusionTitle">
+            <h2 class="exp-h" id="confusionTitle">Where the development classifier agreed or disagreed</h2>
+            <p class="exp-sub">Saved Phase 2 character LR classifications across the 980 grouped out-of-fold cases. This isn't the live screening decision policy.</p>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Grouped development confusion matrix">
+              <table class="data-table" id="expConfusionTable">
+                <thead><tr><th scope="col">Source label</th><th scope="col">Classified truthful</th><th scope="col">Classified deceptive</th></tr></thead>
+                <tbody><tr><th scope="row">Truthful</th><td>343</td><td>147</td></tr><tr><th scope="row">Deceptive</th><td>149</td><td>341</td></tr></tbody>
+              </table>
+            </div>
+            <p class="evidence-source">Source: Phase 2 saved baseline results, character LR row.</p>
+          </section>
+          <section class="exp-section" aria-labelledby="normalizationArchiveTitle">
+            <h2 class="exp-h" id="normalizationArchiveTitle">What changed with spelling normalization?</h2>
+            <p class="exp-sub">A separate Phase 4 comparison used matched folds. Neither of these runs is a replacement for the Phase 2 frozen model.</p>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Phase 4 normalization comparison">
+              <table class="data-table" id="expNormalizationTable">
+                <thead><tr><th scope="col">Phase 4 input</th><th scope="col">Macro F1</th><th scope="col">ROC-AUC</th></tr></thead>
+                <tbody><tr><th scope="row">Original text</th><td>0.7000</td><td>0.7734</td></tr><tr><th scope="row">Normalized text</th><td>0.6990</td><td>0.7739</td></tr></tbody>
+              </table>
+            </div>
+            <p class="reference-note">Macro-F1 difference: <strong>−0.0010</strong>. The paired 95% interval (−0.0047 to +0.0021) includes zero, so this comparison did not establish a benefit.</p>
+            <p class="evidence-source">Source: Phase 4 matched-fold ablation and paired statistical comparison, B minus A.</p>
+          </section>
+          <div class="exp-section">
+            <h2 class="exp-h">How to read this</h2>
+            <div class="reading-grid">
+              <div><h3>Overall metrics</h3><p>Grouped development estimates, not an independent test of naturally authored Kanglish.</p></div>
+              <div><h3>Selective accuracy</h3><p>Accuracy only among archived cases meeting the numerical confidence threshold. Read it together with coverage.</p></div>
+              <div><h3>At runtime</h3><p>Input guards can withhold scores. No probability or diagnostic direction turns the result into a fraud verdict.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="/static/vendor/tesseract.min.js" defer></script>
+<script src="/static/app.js" defer></script>
+</body>
+</html>

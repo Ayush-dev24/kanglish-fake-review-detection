@@ -258,26 +258,26 @@ The experiments established the following preliminary observations:
 
 ## Application
 
-### GESIS-980 Research Application v1.0.0
+### KangLens local research interface
 
-The completed application provides a responsive research interface for examining model predictions, experimental findings and dataset methodology.
+KangLens is the default interface for the frozen GESIS-980 model. It runs on loopback without paid APIs or external AI services. The model and its diagnostic-only policy are unchanged.
 
-It operates locally without requiring paid APIs or external AI services.
-
-![Application Dashboard](app/screenshots/01-dashboard.png)
+OCR extracts Latin-script text from images in the browser. CSV selection previews rows locally; **Screen reviews** sends the selected review column to the local API. CSV export omits original review text. Spelling normalization is a separate diagnostic and does not rewrite screening input.
 
 ### Application Modules
 
 | Module | Functionality |
 |---|---|
-| Overview | Research status, model information and evaluation summary |
-| Review Screening | Individual review analysis and diagnostic scores |
-| Batch Screening | CSV-based review processing and result export |
-| Model Evaluation | Development metrics and experimental comparisons |
-| Dataset & Research | Dataset provenance, distribution and limitations |
-| Methodology | Architecture, preprocessing and evaluation methodology |
+| Home and Dashboard | Research scope, methodology and frozen model information |
+| Analyze | Typed reviews, browser OCR and diagnostic scores |
+| Batch | Local CSV preview, explicit screening and diagnostics export |
+| Dataset and Experiments | Provenance, limitations and archived development results |
 
-### Interface Preview
+### Previous interface screenshots
+
+The screenshots below show the earlier GESIS-980 v1.0.0 interface, not KangLens.
+
+![Earlier application dashboard](app/screenshots/01-dashboard.png)
 
 | Review Screening | Batch Screening |
 |---|---|
@@ -343,14 +343,17 @@ It operates locally without requiring paid APIs or external AI services.
 
 Private datasets are not required for application inference.
 
-### Option 1 — Windows Launcher
+### Option 1: Start KangLens
 
-From the project workspace:
+From the repository root, install the pinned app dependencies in a local environment and start the app:
 
-```cmd
-cd app
-start_app.bat
+```powershell
+py -3.14 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r .\app\backend\requirements.txt
+.\app\start_app.bat
 ```
+
+The launcher opens `http://127.0.0.1:8000/`. Press Ctrl+C to stop, use `--port 8002` if needed, or add `--no-browser` for an automated run. The archived views and OCR work without the model; live screening requires the separately authorized model at `app/backend/candidate.joblib`. Never commit that file.
 
 ### Option 2 — Verified Offline Release
 
@@ -405,11 +408,19 @@ The collaboration repository does not ship the frozen model or the offline archi
 | POST | `/screen-batch` | Batch review screening |
 | POST | `/normalization-diagnostic` | Token-level normalization analysis |
 
-This contract applies to the verified local release. Interactive FastAPI documentation is disabled. Send review text in a JSON request body, not a URL query. See the [release README](release/README.md) for input limits and response behavior.
+This contract applies to KangLens and the verified offline release. Interactive FastAPI documentation is disabled. Send review text in a JSON request body, not a URL query. See the [release README](release/README.md) for input limits and response behavior.
 
 ---
 
 ## Quality Assurance
+
+KangLens includes source-only API tests and a Chromium workflow using synthetic inputs. With the app dependencies installed:
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s app/tests -p test_kanglens.py
+```
+
+With Playwright, its Chromium build, and the authorized local model available, run `app/tests/kanglens_browser.py` while the app is serving. See the [third-party asset notices](app/kanglens/licenses/NOTICE.md) for bundled OCR and fonts.
 
 ![Tests](https://img.shields.io/badge/Automated_Tests-40%2F40_Passed-15803D?style=for-the-badge)
 ![Audit](https://img.shields.io/badge/Technical_Audit-Completed-15803D?style=for-the-badge)
