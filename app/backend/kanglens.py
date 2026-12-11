@@ -2,8 +2,9 @@
 
 from contextlib import asynccontextmanager
 from pathlib import Path
+from urllib.parse import urlsplit
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import APIRouter, FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
 from starlette.datastructures import MutableHeaders
@@ -40,8 +41,9 @@ async def lifespan(app):
 
 
 class PrivateResponse:
-    def __init__(self, app):
+    def __init__(self, app, public_origin=None):
         self.app = app
+        self.public_origin = public_origin
 
     async def __call__(self, scope, receive, send):
         if scope["type"] != "http":
@@ -74,8 +76,9 @@ class PrivateResponse:
                 origin == "null" and fetch_site == "same-origin"
                 and request.headers.get("sec-fetch-mode") == "same-origin"
             )
+            expected_origin = self.public_origin or f"{request.url.scheme}://{request.url.netloc}"
             if fetch_site not in (None, "same-origin", "none") or (
-                origin not in (None, f"{request.url.scheme}://{request.url.netloc}") and not private_origin
+                origin not in (None, expected_origin) and not private_origin
             ):
                 return await JSONResponse({"error": "forbidden"}, 403)(scope, receive, add_headers)
             if path in ("/screen", "/screen-batch") and request.app.state.candidate is None:
@@ -83,23 +86,19 @@ class PrivateResponse:
         await self.app(scope, receive, add_headers)
 
 
-app = FastAPI(title="KangLens", lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
-app.add_middleware(api.BodyLimit)
-app.add_middleware(PrivateResponse)
-app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", "testserver"])
-app.add_exception_handler(RequestValidationError, api.invalid)
+routes = APIRouter()
 
 
-@app.get("/")
-@app.get("/index.html")
+@routes.get("/")
+@routes.get("/index.html")
 def home():
     return FileResponse(FRONTEND / "index.html", media_type="text/html")
 
 
-app.add_api_route("/static/research-metrics.json", api.metrics, methods=["GET"])
+routes.add_api_route("/static/research-metrics.json", api.metrics, methods=["GET"])
 
 
-@app.get("/static/{name:path}")
+@routes.get("/static/{name:path}")
 def asset(name: str):
     if name not in ASSETS:
         raise HTTPException(status_code=404)
@@ -109,14 +108,14 @@ def asset(name: str):
     return FileResponse(path, media_type=ASSETS[name])
 
 
-@app.get("/health")
+@routes.get("/health")
 def health(request: Request):
     if request.app.state.candidate is None:
         return JSONResponse({"status": "unavailable", "model_version": api.screening.VERSION}, 503)
     return api.health()
 
 
-@app.post("/normalization-diagnostic", response_model=api.NormalizationDiagnostic, responses=api.ERRORS)
+@routes.post("/normalization-diagnostic", response_model=api.NormalizationDiagnostic, responses=api.ERRORS)
 def normalization(body: api.Review):
     result = api.normalization_diagnostic(body.text)
     for token in result["tokens"]:
@@ -125,7 +124,22 @@ def normalization(body: api.Review):
     return result
 
 
-app.add_api_route("/model-info", api.info, methods=["GET"])
-app.add_api_route("/research-metrics", api.metrics, methods=["GET"])
-app.add_api_route("/screen", api.single, methods=["POST"], response_model=api.Result, responses=api.ERRORS)
-app.add_api_route("/screen-batch", api.batch, methods=["POST"], response_model=list[api.Result], responses=api.ERRORS)
+routes.add_api_route("/model-info", api.info, methods=["GET"])
+routes.add_api_route("/research-metrics", api.metrics, methods=["GET"])
+routes.add_api_route("/screen", api.single, methods=["POST"], response_model=api.Result, responses=api.ERRORS)
+routes.add_api_route("/screen-batch", api.batch, methods=["POST"], response_model=list[api.Result], responses=api.ERRORS)
+
+
+def create_app(*, public_origin=None):
+    hosts = ["127.0.0.1", "localhost"]
+    hosts.append(urlsplit(public_origin).hostname if public_origin else "testserver")
+    service = FastAPI(title="KangLens", lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
+    service.add_middleware(api.BodyLimit)
+    service.add_middleware(PrivateResponse, public_origin=public_origin)
+    service.add_middleware(TrustedHostMiddleware, allowed_hosts=hosts)
+    service.add_exception_handler(RequestValidationError, api.invalid)
+    service.include_router(routes)
+    return service
+
+
+app = create_app()

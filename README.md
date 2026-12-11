@@ -397,6 +397,16 @@ The collaboration repository does not ship the frozen model or the offline archi
 
 ---
 
+## Protected Render Deployment
+
+`render.yaml` defines one password-protected Docker web service that serves both the KangLens UI and API. It selects a paid service with a 1 GB persistent disk, generates `KANGLENS_ACCESS_PASSWORD`, and disables automatic service deployments.
+
+1. Use a dedicated private deployment repository approved for third-party hosting and the included aggregate research views. Only include the reviewed runtime files in the Docker build allowlist plus `render.yaml`. `.dockerignore` limits the build context, not the files a hosting provider can read from a connected Git repository. Do not publish or connect the full research history without clearance.
+2. In the [Render Dashboard](https://dashboard.render.com/), choose **New > Blueprint**, connect the approved repository, and review the paid resources before selecting **Deploy Blueprint**. Sign in over HTTPS as `kanglens` using the generated password from the service's Environment page.
+3. Separately authorize and provision the checksum-verified model at `/var/data/candidate.joblib`, readable by user `10001`, then restart the service. Do not add the model to Git or the Docker image. `/healthz` reports server liveness; the authenticated `/health` reports whether the model is ready. Without an approved model the UI loads but screening returns HTTP 503.
+
+See Render's [Blueprint setup](https://render.com/docs/infrastructure-as-code#setup) and [persistent disk documentation](https://render.com/docs/disks).
+
 ## API Reference
 
 | Method | Endpoint | Purpose |
