@@ -1,16 +1,11 @@
-# yaml-language-server: $schema=https://render.com/schema/render.yaml.json
 services:
   - type: web
-    name: kanglens-research
+    name: kanglish-fake-review-detection
     runtime: docker
-    plan: 0.5c-512mb
+    plan: free
     autoDeployTrigger: 'off'
     dockerfilePath: ./Dockerfile
     healthCheckPath: /healthz
     envVars:
-      - key: KANGLENS_ACCESS_PASSWORD
-        generateValue: true
-    disk:
-      name: kanglens-model
-      mountPath: /var/data
-      sizeGB: 1
+      - key: KANGLENS_PUBLIC_MODE
+        value: "true"

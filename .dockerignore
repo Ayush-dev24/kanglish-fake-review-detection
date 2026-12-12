@@ -41,3 +41,4 @@
 !app/kanglens/licenses/notosanskannada-OFL.txt
 !app/kanglens/licenses/tesseract.js-LICENSE.md
 !app/kanglens/licenses/tesseract-core-LICENSE.txt
+!app/backend/candidate.joblib
